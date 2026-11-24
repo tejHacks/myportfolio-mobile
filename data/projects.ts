@@ -9,7 +9,7 @@
  * ============================================================================
  */
 
-export type ProjectCategory = "mobile" | "ai" | "games" | "faith" | "education";
+export type ProjectCategory = "mobile" | "ai" | "games" | "faith" | "education" | "tools";
 export type ProjectStatus = "live" | "beta" | "in-development";
 
 export interface ProjectLinks {
@@ -62,6 +62,7 @@ export const filters: { id: "all" | "react-native" | ProjectCategory; label: str
   { id: "games", label: "Games" },
   { id: "faith", label: "Faith" },
   { id: "education", label: "Education" },
+  { id: "tools", label: "Dev Tools" },
 ];
 
 export const statusLabel: Record<ProjectStatus, string> = {
@@ -347,9 +348,10 @@ export const projects: Project[] = [
       "Saved and recent commands, fully offline",
       "Dark terminal theme with light mode",
       "19 tests: data checks, search speed and app flows",
+      "GitHub Actions CI on every push and pull request: typecheck, lint, tests and Expo Doctor",
     ],
-    tech: ["React Native", "Expo SDK 58", "TypeScript", "Expo Router", "AsyncStorage", "Jest"],
-    categories: ["mobile", "education"],
+    tech: ["React Native", "Expo SDK 58", "TypeScript", "Expo Router", "AsyncStorage", "Jest", "GitHub Actions"],
+    categories: ["mobile", "education", "tools"],
     status: "live",
     icon: "/projects/shelldeck/icon.png",
     color: "#4ADE80",
@@ -366,6 +368,39 @@ export const projects: Project[] = [
       "/projects/shelldeck/screen-9-light.png",
     ],
     links: { apk: "https://github.com/tejHacks/apps/releases/download/shelldeck-v1.0.0/ShellDeck-1.0.0.apk", github: "https://github.com/tejHacks/shelldeck" },
+  },
+  {
+    slug: "shipkit",
+    name: "ShipKit",
+    eyebrow: "TypeScript CLI · Developer tool",
+    tagline: "Ship Expo apps to the stores without the busywork.",
+    overview:
+      "A command-line tool for the boring parts of a release. It checks an Expo app's config for the things Apple and Google reject, writes release notes from git history, turns raw screenshots into store-ready images, and shows the EAS build status of every app you own in one table.",
+    problem:
+      "I ship a lot of Expo apps, and every release repeated the same chores: write store notes by hand, resize and caption screenshots, open each project on expo.dev to see which builds failed, and find out about a bad bundle ID or a vague permission prompt only when a store rejected the upload.",
+    solution:
+      "A Node CLI in TypeScript with one runtime dependency, sharp. Each command keeps its logic in pure functions (config and facts in, findings out), so every store rule and every notes rule is unit-tested without disk, git or network. The build dashboard reads `eas build:list --json` from up to four projects at a time. Running it on my own 14 apps found real problems: build numbers that would have collided on the second upload, tablet support that would have required iPad screenshots, and a false alarm in its own icon check that I then fixed by reading how Expo's prebuild flattens iOS icons.",
+    features: [
+      "check: bundle IDs, icon size and transparency, build numbers, iOS purpose strings, Play-restricted permissions, iPad and version bumps",
+      "notes: New, Improved and Fixed sections from Conventional Commits or plain English, cut to the 500-character Play limit at whole bullets",
+      "frame: captioned store screenshots at App Store and Play sizes, with no alpha channel",
+      "builds: latest build, average build time and success rate for every app in a folder",
+      "Exits with code 1 on errors, so it can block a bad release in CI",
+      "25 tests with node:test, CI on Node 22 and 24",
+    ],
+    tech: ["TypeScript", "Node.js", "sharp", "EAS CLI", "node:test", "GitHub Actions"],
+    categories: ["tools"],
+    status: "beta",
+    icon: "/projects/shipkit/icon.png",
+    color: "#4ADE80",
+    colorTo: "#14532D",
+    screenshots: [
+      "/projects/shipkit/screen-1-check.png",
+      "/projects/shipkit/screen-2-builds.png",
+      "/projects/shipkit/screen-3-notes.png",
+      "/projects/shipkit/screen-4-frame.png",
+    ],
+    links: { github: "https://github.com/tejHacks/shipkit" },
   },
   {
     slug: "swiftlab",
@@ -1120,7 +1155,7 @@ export const spotlightSlugs = ["lumicare", "cribdoc", "hagah", "kairos"];
 
 /** How the "All" view is grouped after the featured four. Archived work is folded at the end. */
 export const sections: { eyebrow: string; title: string; slugs: string[]; compact?: boolean }[] = [
-  { eyebrow: "Best work", title: "Polished, tested and ready to use", slugs: ["flow", "aidnow", "shelldeck", "psalm", "kudi"] },
+  { eyebrow: "Best work", title: "Polished, tested and ready to use", slugs: ["flow", "aidnow", "shelldeck", "shipkit", "psalm", "kudi"] },
   { eyebrow: "Worth growing", title: "Products with room to grow", slugs: ["howmarket", "ajo", "ankara-blocks"] },
 ];
 
