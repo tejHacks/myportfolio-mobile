@@ -928,6 +928,42 @@ export const projects: Project[] = [
     archived: true,
   },
   {
+    slug: "9tofit",
+    name: "9tofit",
+    eyebrow: "Fitness · Home Workouts · Nigerian Meals",
+    tagline: "Get jacked at home with no equipment, and eat Naija food that builds you up.",
+    overview:
+      "9tofit is a home gym for Nigerians: three bodyweight programs that add reps every week, a workout player that counts every set and rest for you, and meal plans built from 47 home-cooked Nigerian foods like akara, ewa agoyin, okpa, egusi and garri soakings. The headline program, The Army Guy, is an 8-week plan modelled on US Navy SEAL screening and training, with fitness tests in weeks 1, 4 and 8 and a home version of Murph to finish.",
+    problem:
+      "Gym memberships and equipment are out of reach for many young Nigerians, and most fitness apps assume dumbbells and a Western diet. People who want to gain weight or get fit at home end up with random YouTube workouts and no plan for what to eat.",
+    solution:
+      "React Native and Expo with expo-router. Programs are data: each one repeats a weekly set of day templates with per-week progression and special days such as fitness tests, built into concrete sessions at runtime. The workout player uses timestamp-based countdowns for rests and timed holds, haptics and keep-awake. Meal plan totals are computed from a typed food list, and tests check that every plan stays within 15% of its calorie target and that Murph adds up to exactly 100, 200 and 300 reps.",
+    features: [
+      "Starter Pack, Agege Bulk and The Army Guy: 4- to 8-week programs that add reps every week",
+      "The Army Guy: SEAL-style tests (2-minute push-ups and sit-ups, pull-ups, 1.5-mile run), the Pyramid, the Grinder, rucking and home Murph",
+      "Workout player with rest timers, timed holds, haptics and challenge checklists",
+      "30 no-equipment exercises using a table, chair, towel or door, each with steps, tips and easier or harder versions",
+      "Three Nigerian meal plans (gain, lean, Army Guy fuel) with calories, protein and a ₦ cost guide",
+      "Weight log with a chart, test results graded against SEAL standards, and a training streak",
+      "Offline, no account; 11 tests",
+    ],
+    tech: ["React Native", "Expo", "TypeScript", "Expo Router", "AsyncStorage", "Haptics", "Fitness", "Nutrition"],
+    categories: ["mobile"],
+    status: "in-development",
+    color: "#1DB954",
+    colorTo: "#0F7A38",
+    icon: "/projects/9tofit/icon.png",
+    screenshots: [
+      "/projects/9tofit/9tofit-today.png",
+      "/projects/9tofit/9tofit-army-guy.png",
+      "/projects/9tofit/9tofit-chop.png",
+      "/projects/9tofit/9tofit-exercise.png",
+    ],
+    links: {
+      github: "https://github.com/tejHacks/9tofit",
+    },
+  },
+  {
     slug: "ajo",
     name: "Ajo",
     eyebrow: "Flutter · Laravel · Fintech",
