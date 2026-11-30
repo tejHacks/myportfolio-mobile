@@ -961,7 +961,9 @@ export const projects: Project[] = [
       "/projects/agrogain/agrogain-crop-doctor.png",
       "/projects/agrogain/agrogain-advisory.png",
     ],
-    links: {},
+    links: {
+      github: "https://github.com/tejHacks/agrogain",
+    },
   },
   {
     slug: "9tofit",
