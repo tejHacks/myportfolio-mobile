@@ -861,6 +861,42 @@ export const projects: Project[] = [
     archived: true,
   },
   {
+    slug: "bizdesk",
+    name: "BizDesk",
+    eyebrow: "Flutter · Laravel · Point of sale",
+    tagline: "Sales, stock, customers and profit for small businesses, in your pocket.",
+    overview:
+      "BizDesk is a point-of-sale and business manager for small shops. Ring up sales with a searchable product grid, take Cash, Card or Transfer, share numbered receipts on WhatsApp, track stock with low-stock alerts, keep a customer book, log expenses and see real net profit. The app works fully offline, and a Laravel API with a web dashboard lets owners see every till's numbers from a browser.",
+    problem:
+      "Most small shops track sales in a notebook, so they rarely know their real profit, what is about to run out, or which customers buy the most. Point-of-sale systems are expensive and need constant internet.",
+    solution:
+      "A Flutter app and a Laravel 13 backend that share the same rules. Money is stored as integers in kobo or cents, so totals never drift. Receipts snapshot each product's name, price and cost, so editing a product never rewrites history. The API is multi-business with Sanctum tokens and strict tenant isolation (another business's record is a 404), and POST /sales runs in a transaction with row locks so two tills can never oversell the same stock (409 insufficient_stock). Owners get a web dashboard with revenue, gross and net profit, low stock, top sellers and a 7-day chart.",
+    features: [
+      "Point of sale: product grid, categories, cart, discounts, Cash / Card / Transfer",
+      "Numbered receipts (INV-00001…) to share on WhatsApp; voiding a sale restores stock",
+      "Products and stock with per-product low-stock alerts",
+      "Customer book with purchase history and total spent",
+      "Expenses and reports: revenue, cost of goods, gross and net profit, top 5 sellers",
+      "Laravel 13 REST API: Sanctum auth, multi-business isolation, row-locked sales, rate limits",
+      "Owner web dashboard with period filters",
+      "Offline-first, light and dark mode; 11 app tests and 16 API tests",
+    ],
+    tech: ["Flutter", "Dart", "Laravel", "Sanctum", "REST API", "SQLite", "MySQL / Postgres"],
+    categories: ["mobile", "tools"],
+    status: "in-development",
+    color: "#0F766E",
+    colorTo: "#134E4A",
+    screenshots: [
+      "/projects/bizdesk/bizdesk-02-dashboard.png",
+      "/projects/bizdesk/bizdesk-03-sell.png",
+      "/projects/bizdesk/bizdesk-05-receipt.png",
+      "/projects/bizdesk/bizdesk-06-products.png",
+      "/projects/bizdesk/bizdesk-09-reports.png",
+      "/projects/bizdesk/bizdesk-11-dashboard-dark.png",
+    ],
+    links: { github: "https://github.com/tejHacks/bizdesk-app" },
+  },
+  {
     slug: "howmarket",
     name: "HowMarket",
     eyebrow: "React Native · Laravel · Community data",
