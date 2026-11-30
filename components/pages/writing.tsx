@@ -6,7 +6,7 @@ import { useState } from "react";
 import { PageHeader } from "@/components/shared/page-header";
 import { Reveal } from "@/components/motion/reveal";
 import { Counter } from "@/components/motion/counter";
-import { articles } from "@/data/writing";
+import { articles, blogUrl } from "@/data/writing";
 import { cn } from "@/lib/utils";
 
 export function WritingPage() {
@@ -86,12 +86,17 @@ export function WritingPage() {
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">Keep reading</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight">There&apos;s more on Medium.</h2>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight">Read the blog, or find more on Medium.</h2>
             <p className="mt-2 text-sm leading-6 text-muted">I write about software engineering, mobile development, Linux, AI, faith-based technology, and the lessons hiding between the commits.</p>
           </div>
-          <a href="https://medium.com/@olateju202/" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-semibold text-bg">
-            Read on Medium <ExternalLink className="h-4 w-4" />
-          </a>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <a href={blogUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-semibold text-bg">
+              Read the blog <ExternalLink className="h-4 w-4" />
+            </a>
+            <a href="https://medium.com/@olateju202/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-semibold text-fg hover:border-line-strong">
+              Medium <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </Reveal>
       <p className="mt-8 text-center text-xs text-subtle">Written from the intersection of curiosity, code, and experience.</p>
