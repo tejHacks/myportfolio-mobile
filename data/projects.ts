@@ -591,7 +591,7 @@ export const projects: Project[] = [
       playStore: "https://play.google.com/store/apps/details?id=com.olateju.hagahapp",
       github: "https://github.com/tejHacks/hagahmobileapp",
     },
-    metrics: ["120+ downloads"],
+    metrics: ["120+ downloads", "Africa · Europe · Asia"],
   },
   {
     slug: "scribe",

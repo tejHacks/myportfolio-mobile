@@ -13,16 +13,16 @@ import { site } from "@/data/site";
 import { workReminder } from "@/data/greetings";
 
 const stats = [
+  { value: 1, suffix: "st", label: "Place, MTN PachiPanda 3.0" },
+  { value: 30, suffix: "+", label: "Apps built" },
+  { value: 30, suffix: "+", label: "Technical articles" },
   { value: 4, suffix: "+", label: "Years building" },
-  { value: 12, suffix: "+", label: "Technical articles" },
-  { value: 9, suffix: "+", label: "Mobile projects" },
-  { value: 2025, suffix: "", label: "Computer Science graduate" },
 ];
 
 const capabilities = [
   { icon: Smartphone, number: "01", title: "Mobile products", description: "I build mobile experiences with React Native, Expo and TypeScript—from the first screen to the uncomfortable details that appear when real users start using the product." },
-  { icon: Layers3, number: "02", title: "Systems behind them", description: "A mobile app is rarely the whole product. I work across APIs, authentication, databases, integrations and backend services so the pieces actually talk to each other." },
-  { icon: Brain, number: "03", title: "Intelligent products", description: "I've worked with computer vision and on-device machine learning, including TensorFlow Lite and medical-image classification. I enjoy the difficult space where software meets messy real-world problems." },
+  { icon: Layers3, number: "02", title: "Systems behind them", description: "A mobile app is rarely the whole product. I build the Laravel and Node APIs behind my apps, with the rules enforced on the server, tokens in secure storage, and sync that survives a bad network." },
+  { icon: Brain, number: "03", title: "Intelligent products", description: "I run machine learning on the phone: YOLOv8 eye segmentation through ONNX Runtime for LumiCare, and medical-image classification with TensorFlow for my final-year research. I enjoy the difficult space where software meets messy real-world problems." },
   { icon: Rocket, number: "04", title: "From idea to something real", description: "I don't want to be handed a Figma file and disappear into a ticket queue. I want to understand the problem, challenge assumptions, build, test, ship and improve." },
 ];
 
@@ -36,16 +36,19 @@ export function AboutPage() {
       <div className="grid items-end gap-12 lg:grid-cols-[1.2fr_0.8fr]">
         <PageHeader
           page="about"
-          eyebrow="About the engineer"
-          title={<>I like building <span className="text-subtle">things that matter.</span></>}
+          eyebrow="About"
+          title={<>I build mobile products <span className="text-subtle">people actually use.</span></>}
           intro={
             <>
               <p>
-                I&apos;m Olateju, a mobile-focused software engineer who enjoys taking an idea from <span className="text-fg">“what if?”</span> to{" "}
-                <span className="text-fg">“it&apos;s working.”</span>
+                I&apos;m Olateju, a React Native engineer in Ibadan. As <span className="text-fg">co-founder and CTO of LumiCare</span> (2025–26),
+                I built an offline newborn jaundice care app that took <span className="text-fg">1st place at the MTN PachiPanda Challenge 3.0</span> and
+                represented Nigeria at the Africa finale.
               </p>
               <p className="mt-4 text-base text-subtle">
-                I care about the product, not just the pull request. Who is using it? What problem are we solving? Can it scale? Can someone maintain it six months from now? And, perhaps most importantly, is it worth building in the first place?
+                Since then: Hagah, a Scripture app with 120+ downloads across Africa, Europe and Asia; Kairos, a prayer companion with 100+ users;
+                and offline-first apps for health, savings and markets, along with the APIs behind them. I care about the product, not just the pull
+                request: who uses it, what problem it solves, and whether someone can maintain it six months from now.
               </p>
             </>
           }

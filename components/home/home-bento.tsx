@@ -60,7 +60,7 @@ export function HomeBento() {
             {[
               { icon: Trophy, text: "1st place, MTN PachiPanda Challenge 3.0 (₦5M)" },
               { icon: Award, text: "Optica Amplify Award · Rice360 Innovation Award" },
-              { icon: Smartphone, text: "Hagah on Google Play · 120+ downloads" },
+              { icon: Smartphone, text: "Hagah on Google Play · 120+ downloads on 3 continents" },
               { icon: Zap, text: "React Native · Expo · TypeScript" },
             ].map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-1.5 rounded-full border border-line bg-bg/60 px-3 py-1.5 text-xs text-muted">
