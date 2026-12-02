@@ -16,12 +16,12 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     company: "LumiCare",
-    type: "MTN PachiPanda Challenge 3.0 · 1st place",
-    role: "Mobile Developer",
-    period: "2026",
+    type: "Newborn health startup · MTN PachiPanda Challenge 3.0, 1st place",
+    role: "Co-Founder & CTO",
+    period: "Mar 2025 — Nov 2026",
     location: "Nigeria",
     description:
-      "Built LumiCare with Favour Oni — an offline-first newborn care app for caregivers and community health workers — for the MTN PachiPanda Challenge, and won. I developed the mobile app: the Expo app, the guided eye-photo workflow, on-device records, and integrating the ONNX model so every scan runs on the phone.",
+      "Co-founded LumiCare with Favour Oni: an offline-first newborn care app that helps caregivers and community health workers spot jaundice early. As CTO I owned the technology: the Expo app, the guided eye-photo workflow, on-device records, and the ML pipeline that runs every scan on the phone with ONNX Runtime. We won the MTN PachiPanda Challenge 3.0 and represented Nigeria at the Africa finale.",
     highlights: [
       "1st place, MTN PachiPanda Challenge 3.0 (₦5 million team prize)",
       "On-device ONNX Runtime inference (YOLOv8 sclera segmentation)",

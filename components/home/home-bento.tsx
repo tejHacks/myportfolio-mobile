@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, BookOpen, Mail, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, BookOpen, FileText, MapPin, Smartphone, Trophy, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
 import { site } from "@/data/site";
 import { scriptureOfTheDay, type Scripture } from "@/data/greetings";
@@ -44,21 +44,40 @@ export function HomeBento() {
           <h1 className="mt-2 text-[clamp(3.2rem,8vw,6.5rem)] font-bold leading-[0.88] tracking-[-0.055em]">
             Olateju <span className="text-subtle">Olamide.</span>
           </h1>
-          <p className="mt-7 max-w-2xl text-2xl leading-[1.15] tracking-[-0.03em] md:text-3xl">
-            I build things that move from <span className="text-gradient font-semibold">idea</span> to{" "}
-            <span className="text-gradient font-semibold">reality.</span>
+          <p className="mt-5 font-mono text-xs uppercase tracking-[0.08em] text-muted sm:text-[13px] sm:tracking-[0.18em]">
+            <span className="whitespace-nowrap">React Native Engineer</span>
+            <span className="hidden text-subtle sm:inline"> · </span>
+            <br className="sm:hidden" />
+            <span className="whitespace-nowrap">Co-Founder &amp; CTO, LumiCare <span className="text-subtle">(2025–26)</span></span>
           </p>
-          <p className="mt-4 max-w-xl leading-relaxed text-muted">{site.subStatement}</p>
+          <p className="mt-5 max-w-2xl text-2xl leading-[1.15] tracking-[-0.03em] md:text-3xl">
+            I turn real problems into mobile products that <span className="text-gradient font-semibold">ship.</span>
+          </p>
+          <p className="mt-3 max-w-xl leading-relaxed text-muted">
+            Award-winning health tech, apps with real users, built offline-first for Africa.
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Highlights">
+            {[
+              { icon: Trophy, text: "1st place, MTN PachiPanda Challenge 3.0 (₦5M)" },
+              { icon: Award, text: "Optica Amplify Award · Rice360 Innovation Award" },
+              { icon: Smartphone, text: "Hagah on Google Play · 120+ downloads" },
+              { icon: Zap, text: "React Native · Expo · TypeScript" },
+            ].map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-1.5 rounded-full border border-line bg-bg/60 px-3 py-1.5 text-xs text-muted">
+                <Icon className="h-3.5 w-3.5 shrink-0 text-blue" /> {text}
+              </li>
+            ))}
+          </ul>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Magnetic>
-              <Link href="/projects" className={buttonVariants.primary}>
-                Explore my work <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <Link href="/projects/lumicare" className={buttonVariants.primary}>
+                See LumiCare <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </Magnetic>
             <Magnetic>
-              <Link href="/contact" className={buttonVariants.secondary}>
-                <Mail className="h-4 w-4" /> Start a conversation
-              </Link>
+              <a href={site.resume} target="_blank" rel="noopener noreferrer" className={buttonVariants.secondary}>
+                <FileText className="h-4 w-4" /> Résumé (PDF)
+              </a>
             </Magnetic>
           </div>
         </Cell>
