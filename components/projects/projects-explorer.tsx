@@ -1,12 +1,14 @@
 "use client";
 
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { filterProjects, filters, projects, sections, spotlightSlugs, type Project } from "@/data/projects";
 import { ProjectCard } from "./project-card";
 import { CompactCard } from "./compact-card";
 import { cn } from "@/lib/utils";
+
+const GITHUB = "https://github.com/tejHacks";
 
 type FilterId = (typeof filters)[number]["id"];
 
@@ -60,13 +62,12 @@ function Section({ eyebrow, title, children }: { eyebrow: string; title: string;
 }
 
 /**
- * Animated category tabs. "All" is curated for skimmers: four featured
- * projects, then best work, then products worth growing, with earlier work
- * folded at the end.
+ * Animated category tabs. "All" is curated for skimmers: LumiCare as the
+ * flagship plus two featured projects, five selected projects, then everything
+ * else folded behind one "More projects" line.
  */
 export function ProjectsExplorer() {
   const [active, setActive] = useState<FilterId>("all");
-  const [showArchive, setShowArchive] = useState(false);
 
   // Deep-link support: /projects#games
   useEffect(() => {
@@ -82,9 +83,9 @@ export function ProjectsExplorer() {
   const spotlight = spotlightSlugs.map((s) => projects.find((p) => p.slug === s)).filter((p): p is Project => Boolean(p));
   const bySlug = (slugs: string[]) => slugs.map((s) => projects.find((p) => p.slug === s)).filter((p): p is Project => Boolean(p) && !p!.archived);
   const placed = new Set([...spotlightSlugs, ...sections.flatMap((s) => s.slugs)]);
-  // Anything new that hasn't been given a section yet still shows up.
-  const unplaced = projects.filter((p) => !placed.has(p.slug) && !p.archived);
-  const archive = projects.filter((p) => p.archived);
+  // Everything not hand-picked above, newest-ranked first and earlier work last.
+  const more = [...projects.filter((p) => !placed.has(p.slug) && !p.archived), ...projects.filter((p) => !placed.has(p.slug) && p.archived)];
+  const [showMore, setShowMore] = useState(false);
 
   return (
     <LayoutGroup>
@@ -113,7 +114,7 @@ export function ProjectsExplorer() {
       ) : (
         <>
           <Section eyebrow="Featured" title="Start here">
-            <Grid list={spotlight} cols={2} />
+            <Grid list={spotlight} cols={2} allowLarge />
           </Section>
 
           {sections.map((s) => (
@@ -122,33 +123,32 @@ export function ProjectsExplorer() {
             </Section>
           ))}
 
-          {unplaced.length > 0 && (
-            <Section eyebrow="More" title="Other projects">
-              <CompactGrid list={unplaced} />
-            </Section>
-          )}
-
           <section className="mt-16">
-            <button
-              type="button"
-              onClick={() => setShowArchive((v) => !v)}
-              aria-expanded={showArchive}
-              className="card group flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left hover:border-line-strong"
-            >
-              <span>
-                <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">Earlier work</span>
-                <span className="mt-1 block font-semibold">
-                  {showArchive ? "Hide" : "Show"} {archive.length} earlier projects
-                </span>
-                <span className="mt-0.5 block text-sm text-muted">{archive.map((p) => p.name).join(" · ")}</span>
-              </span>
-              <ChevronDown className={cn("h-5 w-5 shrink-0 transition-transform duration-300", showArchive && "rotate-180")} />
-            </button>
+            <div className="card flex flex-col gap-4 rounded-2xl px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">More projects</p>
+                <p className="mt-1 font-semibold">{more.length}+ other apps across mobile, games and dev tools.</p>
+              </div>
+              <div className="flex shrink-0 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowMore((v) => !v)}
+                  aria-expanded={showMore}
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-4 py-2 text-sm text-muted hover:text-fg"
+                >
+                  {showMore ? "Hide" : "Show here"}
+                  <ChevronDown className={cn("h-4 w-4 transition-transform duration-300", showMore && "rotate-180")} />
+                </button>
+                <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-fg px-4 py-2 text-sm font-semibold text-bg">
+                  See them on GitHub <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
             <AnimatePresence initial={false}>
-              {showArchive && (
+              {showMore && (
                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
                   <div className="pt-6">
-                    <Grid list={archive} />
+                    <CompactGrid list={more} />
                   </div>
                 </motion.div>
               )}

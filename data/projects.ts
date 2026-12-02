@@ -135,6 +135,7 @@ export const projects: Project[] = [
     ],
     tech: ["React Native", "Expo SDK 57", "TypeScript", "Expo Router", "ONNX Runtime", "YOLOv8", "SQLite", "SQLCipher", "Python"],
     categories: ["mobile", "ai"],
+    size: "large",
     status: "beta",
     color: "#0EA5E9",
     colorTo: "#F59E0B",
@@ -1264,13 +1265,15 @@ export const featuredProjects = ["lumicare", "cribdoc", "hagah", "kairos"]
   .map((slug) => getProject(slug))
   .filter((p): p is Project => Boolean(p));
 
-/** Top of the Projects page: the four featured projects. */
-export const spotlightSlugs = ["lumicare", "cribdoc", "hagah", "kairos"];
+/** Top of the Projects page: LumiCare as the full-width flagship, then two more. */
+export const spotlightSlugs = ["lumicare", "cribdoc", "hagah"];
 
-/** How the "All" view is grouped after the featured four. Archived work is folded at the end. */
+/**
+ * How the "All" view is grouped after the featured three. Eight projects are
+ * shown in total; everything else sits behind one "More projects" line.
+ */
 export const sections: { eyebrow: string; title: string; slugs: string[]; compact?: boolean }[] = [
-  { eyebrow: "Best work", title: "Polished, tested and ready to use", slugs: ["flow", "aidnow", "shelldeck", "shipkit", "psalm", "kudi"] },
-  { eyebrow: "Worth growing", title: "Products with room to grow", slugs: ["howmarket", "ajo", "ankara-blocks"] },
+  { eyebrow: "Selected work", title: "Shipped, used and worth a look", slugs: ["kairos", "shelldeck", "flow", "aidnow", "9tofit"] },
 ];
 
 const rankOrder = [...spotlightSlugs, ...sections.flatMap((s) => s.slugs)];
