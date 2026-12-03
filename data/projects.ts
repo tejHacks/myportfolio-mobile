@@ -866,6 +866,41 @@ export const projects: Project[] = [
     archived: true,
   },
   {
+    slug: "quanta",
+    name: "Quanta",
+    eyebrow: "Education · Science · Animation",
+    tagline: "Quantum physics, one planet at a time.",
+    overview:
+      "A beginner's guide to quantum mechanics told as a tiny solar system. Eight planets, eight big ideas: atoms, photons, the double slit, energy levels, uncertainty, superposition, entanglement and tunnelling. Land on a planet, play with an animated experiment on every card, then take a quick check to earn stars. No maths needed.",
+    problem:
+      "Quantum ideas are usually taught with equations first, which loses most curious beginners before they see how strange and beautiful the subject is.",
+    solution:
+      "An animated solar system home with tilted orbits and depth ordering, SVG planets with drifting bands, rings and glows, and 14 interactive experiments built with Reanimated: fire electrons one at a time through two slits and watch the pattern build, switch a detector on, zap an electron up the energy ladder, shine colours on metal, measure an entangled twin. Fully offline, with progress kept on the device.",
+    features: [
+      "Animated solar system: tap a planet to fly there",
+      "8 planets, 25 lesson cards, each with its own live experiment",
+      "Double slit that builds a real interference pattern dot by dot",
+      "Photoelectric effect, element spectra, quantum coin and tunnelling sims",
+      "3-question quick check and stars on every planet",
+      "Offline, no account, no maths",
+    ],
+    tech: ["React Native", "Expo SDK 58", "TypeScript", "Reanimated 4", "react-native-svg", "Expo Router", "Jest"],
+    categories: ["education", "mobile"],
+    status: "in-development",
+    icon: "/projects/quanta/icon.png",
+    color: "#8B7CFF",
+    colorTo: "#22D3EE",
+    screenshots: [
+      "/projects/quanta/screen-02-home.png",
+      "/projects/quanta/screen-03-planet.png",
+      "/projects/quanta/screen-04-double-slit.png",
+      "/projects/quanta/screen-05-cloud.png",
+      "/projects/quanta/screen-06-result.png",
+      "/projects/quanta/screen-01-intro.png",
+    ],
+    links: { github: "https://github.com/tejHacks/quanta" },
+  },
+  {
     slug: "cleanup",
     name: "Cleanup",
     eyebrow: "macOS · SwiftUI · Developer tools",
