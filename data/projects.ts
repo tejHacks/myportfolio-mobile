@@ -938,6 +938,39 @@ export const projects: Project[] = [
     links: { github: "https://github.com/tejHacks/stackpost-mobile" },
   },
   {
+    slug: "folio",
+    name: "Folio",
+    eyebrow: "iOS · SwiftUI · PDFKit",
+    tagline: "A tiny PDF book reader that remembers your page.",
+    overview:
+      "Folio is a 1.3 MB iPhone app for reading PDF books. It keeps a library with cover thumbnails, opens every book where you stopped, and has a night mode for reading in the dark. No account, no network, no tracking.",
+    problem:
+      "Most PDF apps are document editors with subscriptions and sign-ins. For reading books on a phone you only need a shelf, your place in each book, and pages that are easy on the eyes at night.",
+    solution:
+      "SwiftUI with Apple's PDFKit and no third-party code. Books are copied into the app's own folder; covers are rendered from the first page and cached. Reading position is saved on every page change and restored when the book opens. Night mode inverts the page and rotates the hue so photos keep natural colours. Books arrive through the Files picker, \"Open in Folio\" from any app's Share sheet, or by dragging PDFs onto the app in Finder over USB.",
+    features: [
+      "Library with cover thumbnails, search and a Continue reading card",
+      "Opens every book on the page where you stopped",
+      "Night mode and a keep-screen-on option",
+      "Page slider to jump anywhere in a long book",
+      "Import from Files, the Share sheet, or Finder file sharing",
+      "Rejects files that aren't real PDFs; duplicate names get a number",
+      "6 XCTest tests for import, progress, ordering and delete",
+    ],
+    tech: ["Swift", "SwiftUI", "PDFKit", "iOS", "XCTest", "XcodeGen"],
+    categories: ["mobile", "tools"],
+    status: "beta",
+    color: "#0F766E",
+    colorTo: "#12343D",
+    icon: "/projects/folio/icon.png",
+    screenshots: [
+      "/projects/folio/folio-library.png",
+      "/projects/folio/folio-reader.png",
+      "/projects/folio/folio-night.png",
+    ],
+    links: { github: "https://github.com/tejHacks/folio-mobile" },
+  },
+  {
     slug: "bizdesk",
     name: "BizDesk",
     eyebrow: "Flutter · Laravel · Point of sale",
