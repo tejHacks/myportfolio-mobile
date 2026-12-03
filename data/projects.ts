@@ -19,6 +19,8 @@ export interface ProjectLinks {
   appStore?: string;
   apkPure?: string;
   apk?: string;
+  /** Mac installer download. */
+  dmg?: string;
   caseStudy?: string;
 }
 
@@ -42,6 +44,8 @@ export interface Project {
   colorTo?: string;
   icon?: string;
   screenshots: string[];
+  /** "desktop" shows wide window screenshots instead of phone frames. */
+  platform?: "mobile" | "desktop";
   links: ProjectLinks;
   featured?: boolean;
   /** Large card in the grid. */
@@ -860,6 +864,78 @@ export const projects: Project[] = [
     ],
     links: { apk: "https://github.com/tejHacks/apps/releases/download/beatpd-v1.0.0/Beatpd-1.0.0.apk", github: "https://github.com/tejHacks/beatproducer" },
     archived: true,
+  },
+  {
+    slug: "cleanup",
+    name: "Cleanup",
+    eyebrow: "macOS · SwiftUI · Developer tools",
+    tagline: "Finds the gigabytes your dev projects leave behind, and clears them on a schedule.",
+    overview:
+      "Cleanup is a native Mac app that finds what is eating your disk, mostly developer leftovers: node_modules, iOS and Android build folders, old Gradle versions, Xcode DerivedData, npm and Homebrew caches, forgotten installers and Android emulators. On my own Mac it found over 140 GB. Pick what to clear, or let it check on a set day and clean stale, rebuildable folders by itself.",
+    problem:
+      "Building mobile apps fills a laptop fast. Every React Native or Flutter project carries gigabytes of node_modules and build output, Gradle keeps every version it ever downloaded, and Xcode never throws anything away. Generic cleaners don't know which of these are safe to remove, and doing it by hand means hunting through hidden folders.",
+    solution:
+      "A SwiftUI app with a scanner that only flags a folder when the files next to it prove it can be rebuilt: node_modules needs a package.json, build needs a pubspec.yaml, build.gradle or an Xcode project. Sizes are counted like du, so hard-linked npm files are counted once. Anything on your PATH, like a Flutter SDK, is protected. Everything goes to the Trash rather than being deleted. A LaunchAgent runs it daily, weekly or monthly, either sending a notification to review or cleaning stale folders automatically, and the same binary has command-line modes for reports and scripted cleans.",
+    features: [
+      "Eight categories: dependencies, build outputs, Xcode, old Gradle versions, package caches, app caches, Downloads, emulators",
+      "Rebuildable-only rules: a folder counts only when the files beside it prove it can be regenerated",
+      "Honest sizes counted like du, with hard links counted once",
+      "Protects tools on your PATH, such as the Flutter SDK you use",
+      "Moves to the Trash, never straight to deletion",
+      "Scheduled clean with a LaunchAgent: ask first, or clean stale items automatically",
+      "Menu bar extra with free space; command-line scan report and --trash mode",
+    ],
+    tech: ["Swift", "SwiftUI", "macOS", "LaunchAgents", "UserNotifications", "XcodeGen"],
+    categories: ["tools"],
+    status: "beta",
+    color: "#14B8A6",
+    colorTo: "#0B4F5C",
+    icon: "/projects/cleanup/icon.png",
+    platform: "desktop",
+    screenshots: [
+      "/projects/cleanup/cleanup-01-overview.png",
+      "/projects/cleanup/cleanup-03-builds.png",
+      "/projects/cleanup/cleanup-02-dependencies.png",
+      "/projects/cleanup/cleanup-04-caches.png",
+    ],
+    links: {
+      github: "https://github.com/tejHacks/cleanup",
+      dmg: "https://github.com/tejHacks/cleanup/releases/download/v1.0.0/Cleanup-1.0.0.dmg",
+    },
+  },
+  {
+    slug: "stackpost",
+    name: "Stackpost",
+    eyebrow: "React Native · Expo · Publishing",
+    tagline: "Write once, post everywhere: your blog, dev.to, Hashnode and Medium.",
+    overview:
+      "Stackpost is a personal publishing app. Draft posts in Markdown on your phone, publish them to your own blog, and cross-post to dev.to, Hashnode and Medium, with every copy pointing back to your blog as the original.",
+    problem:
+      "Developers who write end up copying the same post into four editors, fixing formatting in each, and losing search credit to the copies because the canonical link is missing.",
+    solution:
+      "Drafts live on the phone, so writing works offline. Publishing is one deliberate step: the blog goes first through the GitHub API (a commit to content/posts that GitHub Pages rebuilds), and its URL becomes the canonical link sent to dev.to (REST), Hashnode (GraphQL) and Medium (its API, or an Import flow now that Medium has closed new tokens). Re-publishing the blog updates the same post. Tokens are stored in the iOS Keychain or Android Keystore and each is only sent to its own service.",
+    features: [
+      "Markdown editor with tags and word count, saved offline",
+      "Blog publishing through the GitHub API to GitHub Pages",
+      "Cross-posting to dev.to and Hashnode with the canonical URL set",
+      "Medium via API token or the Import-a-story flow",
+      "Per-post status: where it is live, with links",
+      "Tokens in the secure keychain, never backed up",
+      "25 tests that check the exact request sent to every platform",
+    ],
+    tech: ["React Native", "Expo SDK 58", "TypeScript", "GitHub API", "GraphQL", "expo-secure-store", "Jest"],
+    categories: ["mobile", "tools"],
+    status: "in-development",
+    color: "#0F766E",
+    colorTo: "#115E59",
+    icon: "/projects/stackpost/icon.png",
+    screenshots: [
+      "/projects/stackpost/stackpost-01-posts.png",
+      "/projects/stackpost/stackpost-02-post.png",
+      "/projects/stackpost/stackpost-03-compose.png",
+      "/projects/stackpost/stackpost-04-accounts.png",
+    ],
+    links: { github: "https://github.com/tejHacks/stackpost-mobile" },
   },
   {
     slug: "bizdesk",

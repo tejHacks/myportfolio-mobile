@@ -10,6 +10,7 @@ import { ProjectMockup } from "./project-mockup";
 /** Horizontal screenshot strip; click any shot to open the lightbox. */
 export function Gallery({ project }: { project: Project }) {
   const shots = project.screenshots;
+  const desktop = project.platform === "desktop";
   const [open, setOpen] = useState<number | null>(null);
 
   const close = useCallback(() => setOpen(null), []);
@@ -48,10 +49,12 @@ export function Gallery({ project }: { project: Project }) {
           <button
             key={src}
             onClick={() => setOpen(i)}
-            className="group relative aspect-[9/19] w-44 shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-card md:w-52"
+            className={desktop
+              ? "group relative aspect-[6/5] w-72 shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-card md:w-[26rem]"
+              : "group relative aspect-[9/19] w-44 shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-card md:w-52"}
             aria-label={`Open screenshot ${i + 1} of ${shots.length}`}
           >
-            <Image src={src} alt={`${project.name} screenshot ${i + 1}`} fill sizes="210px" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" />
+            <Image src={src} alt={`${project.name} screenshot ${i + 1}`} fill sizes={desktop ? "420px" : "210px"} className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" />
           </button>
         ))}
       </div>
@@ -71,14 +74,14 @@ export function Gallery({ project }: { project: Project }) {
             <AnimatePresence mode="wait">
               <motion.div
                 key={open}
-                className="relative h-[82vh] w-full max-w-[420px]"
+                className={desktop ? "relative aspect-[6/5] w-full max-w-[1000px] max-h-[82vh]" : "relative h-[82vh] w-full max-w-[420px]"}
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.25 }}
                 onClick={(e) => e.stopPropagation()}
               >
-                <Image src={shots[open]} alt={`${project.name} screenshot ${open + 1}`} fill sizes="420px" className="object-contain" />
+                <Image src={shots[open]} alt={`${project.name} screenshot ${open + 1}`} fill sizes={desktop ? "1000px" : "420px"} className="object-contain" />
               </motion.div>
             </AnimatePresence>
             <button onClick={close} aria-label="Close" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">

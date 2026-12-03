@@ -18,6 +18,7 @@ const linkMeta = {
   appStore: { label: "App Store", icon: ExternalLink },
   apkPure: { label: "APKPure", icon: ExternalLink },
   apk: { label: "Download APK", icon: Download },
+  dmg: { label: "Download for Mac", icon: Download },
   github: { label: "GitHub", icon: Github },
   caseStudy: { label: "Case study", icon: ArrowUpRight },
 } as const;

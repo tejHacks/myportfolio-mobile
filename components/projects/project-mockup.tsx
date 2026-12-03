@@ -14,6 +14,24 @@ export function ProjectMockup({ project, className, priority }: { project: Proje
   const shot = project.screenshots[0];
   const to = project.colorTo ?? "#10B981";
 
+  if (project.platform === "desktop") {
+    // Mac window frame for desktop apps.
+    return (
+      <div className={cn("relative mx-auto overflow-hidden rounded-xl border border-black/20 bg-[#f6f6f6] shadow-[0_30px_60px_-25px_rgb(0_0_0/0.55)]", className, "w-[86%] max-w-[360px]")}>
+        <div className="flex h-5 items-center gap-1 bg-[#ececec] px-2">
+          <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
+          <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
+          <span className="h-2 w-2 rounded-full bg-[#28c840]" />
+        </div>
+        <div className="relative aspect-[6/5] w-full" style={{ background: `linear-gradient(160deg, ${project.color}, ${to})` }}>
+          {shot && !failed ? (
+            <Image src={shot} alt={`${project.name} screenshot`} fill sizes="360px" className="object-cover object-top" priority={priority} onError={() => setFailed(true)} />
+          ) : null}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={cn("relative mx-auto aspect-[9/19] w-[46%] max-w-[180px] rounded-[1.6rem] border-[5px] border-[#18181b] bg-[#18181b] shadow-[0_30px_60px_-25px_rgb(0_0_0/0.55)]", className)}>
       <div className="absolute left-1/2 top-1.5 z-10 h-3 w-12 -translate-x-1/2 rounded-full bg-[#18181b]" />
