@@ -7,39 +7,39 @@
 <style>
   @page { size: A4; margin: 14mm 17mm 13mm; }
   * { box-sizing: border-box; }
-  :root { --ink: #16181d; --body: #33373f; --muted: #6b7079; --line: #e3e5e9; --accent: #1e4fd6; }
+  :root { --ink: #000; --body: #000; --muted: #000; --line: #000; --accent: #000; }
   body {
     margin: 0;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: 400;
     color: var(--body);
     font-size: 9.4pt;
-    line-height: 1.5;
+    line-height: 1.42;
     -webkit-font-smoothing: antialiased;
   }
   p, li { text-wrap: pretty; orphans: 3; widows: 3; hyphens: none; }
-  a { color: var(--accent); text-decoration: none; }
+  a { color: #000; text-decoration: underline; text-decoration-thickness: 0.5pt; text-underline-offset: 1.5pt; }
   b, strong { color: var(--ink); font-weight: 600; }
 
   /* Header */
   header { margin-bottom: 12pt; }
   h1 { font-size: 22pt; font-weight: 600; letter-spacing: -0.3pt; color: var(--ink); margin: 0; line-height: 1.1; }
-  .title { font-size: 10.5pt; color: var(--accent); margin-top: 3pt; font-weight: 500; }
+  .title { font-size: 10.5pt; color: #000; margin-top: 3pt; font-weight: 600; }
   .contact { margin-top: 6pt; font-size: 8.4pt; color: var(--muted); display: flex; flex-wrap: wrap; row-gap: 2pt; }
   .contact span { white-space: nowrap; }
   .contact.links { margin-top: 2pt; }
-  .contact span + span::before { content: "·"; margin: 0 6pt; color: #b5b9c0; }
+  .contact span + span::before { content: "·"; margin: 0 6pt; color: #000; }
 
   /* Sections */
   h2 {
     font-size: 8.2pt; font-weight: 600; letter-spacing: 1.6pt; text-transform: uppercase; color: var(--muted);
-    margin: 14pt 0 6pt; padding-bottom: 3pt; border-bottom: 0.75pt solid var(--line);
+    margin: 13pt 0 6pt; padding-bottom: 3pt; border-bottom: 0.75pt solid #000; font-weight: 700;
     break-after: avoid;
   }
   p { margin: 0; }
   ul { margin: 2.5pt 0 0; padding-left: 11pt; }
   li { margin: 1.2pt 0; padding-left: 1pt; }
-  li::marker { color: #a3a8b0; }
+  li::marker { color: #000; }
 
   /* Skills */
   .skills { display: grid; grid-template-columns: 78pt 1fr; gap: 2.5pt 12pt; }
@@ -55,12 +55,12 @@
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18pt; }
 
   /* Projects */
-  .proj { margin-bottom: 7.5pt; break-inside: avoid; }
+  .proj { margin-bottom: 6.5pt; break-inside: avoid; }
   .proj .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
   .proj .name { color: var(--ink); font-weight: 600; font-size: 9.8pt; }
-  .proj .tag { color: var(--accent); font-size: 8.4pt; font-weight: 500; margin-left: 5pt; }
+  .proj .tag { color: #000; font-size: 8.4pt; font-weight: 400; font-style: italic; margin-left: 5pt; }
   .proj .links { font-size: 8.4pt; white-space: nowrap; }
-  .proj .links a + a::before { content: "·"; margin: 0 5pt; color: #b5b9c0; }
+  .proj .links a + a::before { content: "·"; margin: 0 5pt; color: #000; display: inline-block; text-decoration: none; }
   .stack { color: var(--muted); font-size: 8.4pt; margin-top: 1pt; }
   .proj p { margin-top: 2pt; }
   .also { margin-top: 3pt; }
@@ -89,17 +89,17 @@
   <h2>Summary</h2>
   <p>
     Mobile engineer who takes apps from idea to a tested build in users’ hands. I work mainly in React Native and Expo,
-    with Flutter and SwiftUI when a project needs them. My apps are offline-first, built for Nigerian users, and some run
-    ML models on the phone with ONNX Runtime. I co-founded LumiCare, a newborn jaundice care startup, and led its technology
-    as CTO; it took 1st place at the 2026 MTN Nigeria PachiPanda Challenge 3.0. Hagah is live on Google Play. I write tests as I build and ship Android
-    and iOS builds with EAS and Xcode.
+    with Flutter and SwiftUI when a project needs them. My apps are offline-first, built for real users in low-connectivity
+    settings, and some run ML models on the phone with ONNX Runtime. I co-founded LumiCare, a newborn jaundice care startup,
+    and led its technology as CTO; it took 1st place at the 2026 MTN Nigeria PachiPanda Challenge 3.0. Hagah is live on
+    Google Play. I write tests as I build, wire apps to Firebase, Supabase and Laravel backends, and ship Android and iOS builds with EAS and Xcode.
   </p>
 
   <h2>Skills</h2>
   <dl class="skills">
-    <dt>Mobile</dt><dd>React Native, Expo (SDK 58, Router, EAS Build), TypeScript, Reanimated, Gesture Handler, notifications, SQLite, AsyncStorage · Flutter/Dart · SwiftUI &amp; WidgetKit</dd>
+    <dt>Mobile</dt><dd>React Native, Expo (SDK 58, Router, EAS Build), TypeScript, Reanimated, Gesture Handler, react-native-svg, notifications, SQLite, AsyncStorage · Flutter/Dart · SwiftUI (iOS, WidgetKit, macOS)</dd>
     <dt>On-device ML</dt><dd>ONNX Runtime for React Native, YOLOv8 segmentation, TensorFlow/Keras, PyTorch, OpenCV</dd>
-    <dt>Backend</dt><dd>Laravel (Sanctum), Node.js, FastAPI, Supabase (Postgres, RLS), Firebase, REST APIs</dd>
+    <dt>Backend</dt><dd>Laravel (Sanctum), Node.js, FastAPI, Supabase (Postgres, RLS), Firebase (Auth, Firestore sync), REST and GraphQL APIs</dd>
     <dt>Quality</dt><dd>Jest, React Native Testing Library, flutter_test, XCTest, ESLint, accessibility (WCAG AA contrast)</dd>
     <dt>Tools</dt><dd>Git and GitHub, EAS, Xcode, Android Studio and Gradle, Firebase Crashlytics, Linux</dd>
   </dl>
@@ -172,14 +172,26 @@
 
   <div class="proj">
     <div class="head"><div><span class="name">Kairos</span><span class="tag">100+ users</span></div><span class="links"><a href="https://github.com/tejHacks/kairos-mobile-app">GitHub</a><a href="https://apkpure.com/p/com.olateju.kairos">APKPure</a></span></div>
-    <div class="stack">React Native · Expo SDK 58 · Notifications · Firebase Crashlytics · Jest</div>
-    <p>Prayer companion that reminds you to pray at the hours you choose, with timed prayer sessions, fasting plans and a journal with PDF export. Light and dark themes are tested for WCAG AA contrast.</p>
+    <div class="stack">React Native · Expo SDK 58 · Notifications · Home-screen widget · Firebase Crashlytics · Jest</div>
+    <p>Prayer companion that reminds you to pray at the hours you choose, with timed prayer sessions, fasting plans, a journal with PDF export and a Word for Today widget on iOS and Android. Themes are tested for WCAG AA contrast.</p>
   </div>
 
   <div class="proj">
-    <div class="head"><div><span class="name">AidNow</span></div><span class="links"><a href="https://github.com/tejHacks/aidnow-mobile">GitHub</a><a href="https://github.com/tejHacks/apps/releases/tag/aidnow-v1.0.0">APK</a></span></div>
-    <div class="stack">React Native · Expo SDK 58 · TypeScript · 40+ Jest tests</div>
-    <p>Offline first-aid guide: 17 illustrated emergencies, one-tap emergency calls using each country’s number, a seizure timer and a CPR metronome with haptic beats.</p>
+    <div class="head"><div><span class="name">9tofit</span><span class="tag">Firebase sync</span></div><span class="links"><a href="https://github.com/tejHacks/9tofit">GitHub</a></span></div>
+    <div class="stack">React Native · Expo Router · Firebase Auth &amp; Firestore · Reanimated · Jest</div>
+    <p>No-equipment home training with three programs and Nigerian meal plans. Email sign-in syncs progress across devices: the first sign-in merges local and cloud data, writes are debounced and live updates ignore the device’s own echoes.</p>
+  </div>
+
+  <div class="proj">
+    <div class="head"><div><span class="name">Quanta</span></div><span class="links"><a href="https://github.com/tejHacks/quanta">GitHub</a></span></div>
+    <div class="stack">React Native · Expo SDK 58 · Reanimated 4 · react-native-svg · Jest</div>
+    <p>Quantum physics for beginners as an animated solar system: eight planets, eight ideas and 14 interactive simulations, including a double slit that builds its interference pattern one electron at a time.</p>
+  </div>
+
+  <div class="proj">
+    <div class="head"><div><span class="name">Cleanup</span><span class="tag">macOS app</span></div><span class="links"><a href="https://github.com/tejHacks/cleanup">GitHub</a><a href="https://github.com/tejHacks/cleanup/releases">Download</a></span></div>
+    <div class="stack">Swift · SwiftUI · LaunchAgents · UserNotifications · XcodeGen</div>
+    <p>Finds the gigabytes dev projects leave behind (node_modules, build outputs, Xcode and Gradle caches) and clears them on a schedule. It counts hard-linked files once, never touches tools on your PATH and moves everything to the Trash so it can be undone.</p>
   </div>
 
   <div class="proj">
@@ -189,25 +201,14 @@
   </div>
 
   <div class="proj">
-    <div class="head"><div><span class="name">Flow</span></div><span class="links"><a href="https://github.com/tejHacks/flow">GitHub</a></span></div>
-    <div class="stack">React Native · Expo Router · Supabase · OpenAI API · RevenueCat</div>
-    <p>Brain-dump app: an LLM turns what’s on your mind into three clear actions, with subscriptions.</p>
-  </div>
-
-  <div class="proj">
-    <div class="head"><div><span class="name">Ankara Blocks</span></div><span class="links"><a href="https://github.com/tejHacks/ankara-blocks-mobile">GitHub</a></span></div>
-    <div class="stack">React Native · Reanimated · Gesture Handler · 32 Jest tests</div>
-    <p>Endless block puzzle running at 60 fps with 50 levels of Ankara designs and a fair dealer that always gives you a piece that fits.</p>
-  </div>
-
-  <div class="proj">
     <div class="head"><div><span class="name">Also built</span></div></div>
-    <p class="also"><b>ShipKit</b> (TypeScript CLI): store-readiness checks, release notes from git, store screenshots and an EAS build dashboard for Expo apps; 25 tests, CI.
-      <b>ShellDeck</b> (React Native): offline Linux and shell reference, 476 commands, 0.07 ms search, CI on every push.
-      <b>Kudi</b> (Flutter): turns Nigerian bank SMS alerts into a budget, on the phone.
-      <b>Psalm</b> (SwiftUI, WidgetKit): daily psalm on the Home and Lock Screen.
-      <b>Ajo</b> (Flutter and a Laravel API): rotating-savings groups that sync, even after time offline.
-      All on <a href="https://tejusportfolio.vercel.app/projects">tejusportfolio.vercel.app/projects</a>.</p>
+    <p class="also"><b><a href="https://github.com/tejHacks/stackpost-mobile">StackPost</a></b> (React Native, GraphQL): write once, post to your blog, dev.to, Hashnode and Medium.
+      <b><a href="https://github.com/tejHacks/agrogain">AgroGain</a></b> (React Native): agribusiness manager for stock, sales, staff and crop health.
+      <b><a href="https://github.com/tejHacks/aidnow-mobile">AidNow</a></b>: offline first-aid guide with a CPR metronome, 40+ tests.
+      <b><a href="https://github.com/tejHacks/flow">Flow</a></b> (Supabase, OpenAI API, RevenueCat): turns a brain dump into three actions.
+      <b><a href="https://github.com/tejHacks/ankara-blocks-mobile">Ankara Blocks</a></b> (Reanimated): 60 fps block puzzle, 50 levels.
+      <b>ShipKit</b> (TypeScript CLI) and <b>ShellDeck</b>; <b>Kudi</b> and <b>Ajo</b> (Flutter, Laravel API).
+      All projects: <a href="https://tejusportfolio.vercel.app/projects">tejusportfolio.vercel.app/projects</a>.</p>
   </div>
 
   <h2>Awards</h2>
