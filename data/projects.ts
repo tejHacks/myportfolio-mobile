@@ -767,40 +767,6 @@ export const projects: Project[] = [
     links: { github: "https://github.com/tejHacks/SmoothSpeex" },
   },
   {
-    slug: "yorubaverse",
-    archived: true,
-    name: "YorùbáVerse",
-    eyebrow: "Language · Culture · Audio",
-    tagline: "A tone-first Yorùbá learning experience designed around pronunciation, conversation, and repetition.",
-    overview:
-      "YorùbáVerse is being built around something many language-learning products get wrong: tone matters. The experience treats Yorùbá diacritics and tonal patterns as first-class learning information while combining vocabulary, native-speaker audio, dialogue practice, and spaced repetition.",
-    problem:
-      "Learning Yorùbá from text alone can hide the difference between words that look similar but sound very different. YorùbáVerse puts pronunciation and tonal recall at the centre of the learning experience.",
-    solution:
-      "Tone-aware vocabulary, native-speaker audio, dialogue practice, offline content, SQLite + FTS5 search, spaced repetition, and tone-matching exercises.",
-    features: [
-      "Tone-aware vocabulary",
-      "Native-speaker audio",
-      "Dialogue practice",
-      "Offline content with SQLite + FTS5 search",
-      "Spaced repetition and tone-matching exercises",
-    ],
-    tech: ["React Native", "Expo", "TypeScript", "SQLite", "FTS5", "Expo AV", "Audio", "Spaced Repetition", "Offline-first"],
-    categories: ["mobile", "education"],
-    status: "in-development",
-    color: "#059669",
-    icon: "/projects/yoba/icon.png",
-    screenshots: [
-      "/projects/yoba/screen-1.jpeg",
-      "/projects/yoba/screen-2.jpeg",
-      "/projects/yoba/screen-3.jpeg",
-      "/projects/yoba/screen-4.jpeg",
-      "/projects/yoba/screen-6.jpeg",
-      "/projects/yoba/screen-8.jpeg",
-    ],
-    links: { github: "https://github.com/tejHacks/Yoruba-verse" },
-  },
-  {
     slug: "splitit",
     name: "SplitIt",
     eyebrow: "Fintech · Payments · Group Buying",
