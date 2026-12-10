@@ -442,7 +442,6 @@ export const projects: Project[] = [
       "/projects/swiftlab/screen-6-lesson-dark.png",
     ],
     links: { apk: "https://github.com/tejHacks/apps/releases/download/swiftlab-v1.0.0/SwiftLab-1.0.0.apk", github: "https://github.com/tejHacks/swfit-lab" },
-    archived: true,
   },
   {
     slug: "kudi",
@@ -828,6 +827,40 @@ export const projects: Project[] = [
     ],
     links: { apk: "https://github.com/tejHacks/apps/releases/download/beatpd-v1.0.0/Beatpd-1.0.0.apk", github: "https://github.com/tejHacks/beatproducer" },
     archived: true,
+  },
+  {
+    slug: "stacklab",
+    name: "StackLab",
+    eyebrow: "Flutter · Education · Backend & Go",
+    tagline: "Backend development and Go, from basics to advanced, plus interview prep. Offline.",
+    overview:
+      "Two courses for mobile developers who want to own their backend. Backend: Basics to Advanced covers how the web works, API design, databases and SQL, auth and security, backends for mobile apps, performance, production and system design. Go: Zero to Production goes from the basics through types, tooling, concurrency and building APIs to advanced Go. 73 lessons, a quiz at the end of each, and 61 interview questions with model answers.",
+    problem:
+      "Mobile developers are often stuck waiting on a backend. Most backend courses assume you're a web developer and skip the parts that matter for apps: offline sync, uploads, push and mobile-friendly APIs.",
+    solution:
+      "Built on the same Flutter engine as SwiftLab: lessons written in Markdown and bundled into the app, highlighted SQL and Go code, a quiz after every lesson, a Practice tab with quick quizzes and quizzes per module, and an interview bank you can filter by level and topic and drill as flashcards. Progress is saved on the device and everything works offline.",
+    features: [
+      "73 lessons across 2 courses and 15 modules, about 10 hours of reading",
+      "Backend: HTTP, REST, SQL, auth, mobile backends, scaling and system design",
+      "Go: basics, types, packages, goroutines and channels, APIs, advanced Go",
+      "219 quiz questions, quick quizzes and per-module practice",
+      "61 interview questions with model answers and a flashcard drill",
+      "Search, progress and streaks, light and dark mode, fully offline",
+    ],
+    tech: ["Flutter", "Dart", "shared_preferences", "Python (content build)"],
+    categories: ["mobile", "education"],
+    status: "in-development",
+    icon: "/projects/stacklab/icon.png",
+    color: "#0E7490",
+    colorTo: "#22D3EE",
+    screenshots: [
+      "/projects/stacklab/screen-01-learn.png",
+      "/projects/stacklab/screen-02-lesson.png",
+      "/projects/stacklab/screen-03-go.png",
+      "/projects/stacklab/screen-04-practice.png",
+      "/projects/stacklab/screen-05-interview.png",
+    ],
+    links: {},
   },
   {
     slug: "narrow-way",
