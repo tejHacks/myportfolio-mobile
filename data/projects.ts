@@ -78,6 +78,81 @@ export const statusLabel: Record<ProjectStatus, string> = {
 export const projects: Project[] = [
   /* ------------------------------------------------------------------ NEW */
   {
+    slug: "favourite-books-world",
+    name: "Favourite Books World",
+    eyebrow: "Client work · React Native · Firebase",
+    tagline: "A staff operations app and website for a Nigerian book publishing company.",
+    overview:
+      "Favourite Books World is a book publishing company. I built the software that runs its office: a staff app for Android and iOS, and the public website, both on one Firebase project. Books move through the pipeline from manuscript to published, staff get tasks and file daily reports, and HR, finance and website enquiries all live in one place.",
+    problem:
+      "The office ran on WhatsApp threads, paper registers and memory. Nobody could see at a glance where each book was, who was working on what, who had paid, or which authors had reached out through the website.",
+    solution:
+      "An Expo app with role-based access (admin, manager, sub-agent, staff) enforced by Firestore security rules, not just the UI. Each book moves through Manuscript, Editing, Typesetting, Graphics, Corrections, Printing and Published, with its ISBN, registration status, fee and payments. Tasks are assigned with due dates and priorities and move from To do to Done with comments. HR covers attendance sign-in, salaries and a monthly performance score; finance tracks income, expenditure, credit and bills. The website's Reach out form drops enquiries straight into the app's inbox, a Cloud Function emails each one to the office, and one tap turns an enquiry into a book.",
+    features: [
+      "Books pipeline: manuscript to published, with ISBN and payments",
+      "Tasks with due dates, priorities, statuses and comments",
+      "Roles: admin, manager, sub-agent and staff, enforced in Firestore rules",
+      "Attendance, salaries and monthly performance scores",
+      "Finance: income, expenditure, credit and bills with monthly totals",
+      "Daily reports, announcements and a shared documents library",
+      "Public website with an enquiry form that feeds the staff app",
+      "Email alert for every new enquiry, via a Cloud Function",
+    ],
+    tech: ["React Native", "Expo SDK 58", "Expo Router", "TypeScript", "Firebase Auth", "Firestore", "Cloud Functions", "Firebase Hosting", "Jest"],
+    categories: ["mobile", "tools"],
+    status: "beta",
+    icon: "/projects/favourite-books-world/icon.png",
+    color: "#7C2D12",
+    colorTo: "#EA580C",
+    screenshots: [
+      "/projects/favourite-books-world/screen-02-home.png",
+      "/projects/favourite-books-world/screen-03-books.png",
+      "/projects/favourite-books-world/screen-04-book-detail.png",
+      "/projects/favourite-books-world/screen-05-tasks.png",
+      "/projects/favourite-books-world/screen-10-attendance.png",
+      "/projects/favourite-books-world/screen-13-finance.png",
+      "/projects/favourite-books-world/screen-15-enquiries.png",
+    ],
+    links: { live: "https://favourite-books-world.web.app" },
+  },
+  {
+    slug: "sixdots",
+    name: "Six Dots",
+    eyebrow: "Accessibility · Education · React Native",
+    tagline: "Every braille symbol in your pocket, with a dot-by-dot writer and an English to braille translator.",
+    overview:
+      "Six Dots is a braille reference and learning app. It shows every Unified English Braille symbol: the alphabet, numbers, punctuation, signs, indicators, grade 2 wordsigns and contractions, and all 64 patterns a six-dot cell can make. Tap any symbol for a large numbered cell, its Unicode code point and every other meaning the same cell has.",
+    problem:
+      "Braille charts are usually a flat image of the alphabet. They don't explain indicators, contractions or why one cell can mean three different things, and they can't check what you've learned.",
+    solution:
+      "All the braille data lives in one typed table, and the cells are drawn from dot numbers, so every screen, the translator and the quizzes share one source. The Write tab turns the six dots into toggles and looks up every meaning of the pattern. The translator produces uncontracted UEB with capital, capital-word, number and grade 1 indicators in the right places, and outputs Unicode braille you can paste anywhere. Every cell has a screen reader label, and the tests check the output against the Unicode braille block.",
+    features: [
+      "About 200 symbols in 10 groups, plus all 64 cells",
+      "Detail page with numbered dots, Unicode and other meanings",
+      "Write: tap dots to build a cell and see what it means",
+      "Translate English to grade 1 UEB, copy as Unicode braille",
+      "Read braille and find the cell quizzes with streaks",
+      "Screen reader labels, haptics, light and dark, fully offline",
+    ],
+    tech: ["React Native", "Expo SDK 58", "Expo Router", "TypeScript", "expo-haptics", "Jest"],
+    categories: ["education", "mobile"],
+    status: "in-development",
+    icon: "/projects/sixdots/icon.png",
+    color: "#14213D",
+    colorTo: "#F4C56A",
+    screenshots: [
+      "/projects/sixdots/screen-01-alphabet.png",
+      "/projects/sixdots/screen-04-symbol.png",
+      "/projects/sixdots/screen-05-write.png",
+      "/projects/sixdots/screen-06-translate.png",
+      "/projects/sixdots/screen-07-practice.png",
+      "/projects/sixdots/screen-02-contractions.png",
+      "/projects/sixdots/screen-03-all-cells.png",
+      "/projects/sixdots/screen-08-dark.png",
+    ],
+    links: {},
+  },
+  {
     slug: "cribdoc",
     name: "CribDoc",
     eyebrow: "Mobile · Edge AI · HealthTech",
@@ -1487,11 +1562,11 @@ export const featuredProjects = ["lumicare", "cribdoc", "hagah", "kairos"]
 export const spotlightSlugs = ["lumicare", "cribdoc", "hagah"];
 
 /**
- * How the "All" view is grouped after the featured three. Eight projects are
+ * How the "All" view is grouped after the featured three. Ten projects are
  * shown in total; everything else sits behind one "More projects" line.
  */
 export const sections: { eyebrow: string; title: string; slugs: string[]; compact?: boolean }[] = [
-  { eyebrow: "Selected work", title: "Shipped, used and worth a look", slugs: ["kairos", "shelldeck", "flow", "aidnow", "9tofit"] },
+  { eyebrow: "Selected work", title: "Shipped, used and worth a look", slugs: ["favourite-books-world", "kairos", "sixdots", "shelldeck", "flow", "aidnow", "9tofit"] },
 ];
 
 const rankOrder = [...spotlightSlugs, ...sections.flatMap((s) => s.slugs)];
