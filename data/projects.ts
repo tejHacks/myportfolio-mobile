@@ -78,6 +78,42 @@ export const statusLabel: Record<ProjectStatus, string> = {
 export const projects: Project[] = [
   /* ------------------------------------------------------------------ NEW */
   {
+    slug: "seizeup",
+    name: "SeizeUp",
+    eyebrow: "HealthTech · React Native · Firebase",
+    tagline: "An offline-first companion for people living with epilepsy and the people who support them.",
+    overview:
+      "SeizeUp helps people with epilepsy record seizures, keep up with medicines and have their emergency plan ready, with or without internet. Caregivers can join a trusted circle and report what they saw. It is a prototype, built for interviews with patients, caregivers and clinicians before any pilot. It does not diagnose, predict or detect seizures.",
+    problem:
+      "Seizures are hard to describe afterwards, especially to a doctor weeks later. Records end up in notebooks and chat threads, caregivers don't always know what to do, and a connection can't be relied on when it matters.",
+    solution:
+      "Everything lives in an encrypted SQLite database on the phone, so the timer, first-aid steps and epilepsy passport work offline. Online features are optional. Backups and caregiver updates are encrypted on the phone with a key derived from a code only the user holds, so Firebase stores data it cannot read. Each caregiver's update is built from their own permissions, and what they report waits for the user to review before it enters the journal.",
+    features: [
+      "Seizure timer that survives the app closing, with first aid and a call-for-help alert",
+      "Say or type what happened and get a draft entry to check",
+      "Medication reminders, dose history and refill estimates",
+      "Epilepsy passport with a personal action plan, readable from the app's lock screen",
+      "Trusted circle: per-person permissions and caregiver observations",
+      "Optional end-to-end encrypted backup with a recovery code",
+      "PDF reports for appointments, and insights that never claim to predict",
+    ],
+    tech: ["React Native", "Expo SDK 58", "Expo Router", "TypeScript", "SQLite (SQLCipher)", "Firebase Auth", "Firestore", "Maestro"],
+    categories: ["mobile", "ai"],
+    status: "in-development",
+    icon: "/projects/seizeup/icon.png",
+    color: "#5B3FA8",
+    colorTo: "#B9A2F2",
+    screenshots: [
+      "/projects/seizeup/screen-01-home.png",
+      "/projects/seizeup/screen-02-journal.png",
+      "/projects/seizeup/screen-03-circle.png",
+      "/projects/seizeup/screen-04-details.png",
+    ],
+    links: {},
+    featured: true,
+    size: "large",
+  },
+  {
     slug: "favourite-books-world",
     name: "Favourite Books World",
     eyebrow: "Client work · React Native · Firebase",
@@ -1554,15 +1590,15 @@ export const projects: Project[] = [
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
 /** Home-page carousel. */
-export const featuredProjects = ["lumicare", "cribdoc", "hagah", "kairos"]
+export const featuredProjects = ["seizeup", "lumicare", "cribdoc", "hagah", "kairos"]
   .map((slug) => getProject(slug))
   .filter((p): p is Project => Boolean(p));
 
-/** Top of the Projects page: LumiCare as the full-width flagship, then two more. */
-export const spotlightSlugs = ["lumicare", "cribdoc", "hagah"];
+/** Top of the Projects page: SeizeUp and LumiCare full width, then two more. */
+export const spotlightSlugs = ["seizeup", "lumicare", "cribdoc", "hagah"];
 
 /**
- * How the "All" view is grouped after the featured three. Ten projects are
+ * How the "All" view is grouped after the featured four. Eleven projects are
  * shown in total; everything else sits behind one "More projects" line.
  */
 export const sections: { eyebrow: string; title: string; slugs: string[]; compact?: boolean }[] = [

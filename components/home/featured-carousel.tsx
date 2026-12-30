@@ -8,7 +8,7 @@ import { featuredProjects } from "@/data/projects";
 import { ProjectMockup } from "@/components/projects/project-mockup";
 import { cn } from "@/lib/utils";
 
-/** Auto-advancing featured project card (LumiCare, CribDoc, Hagah, Kairos). */
+/** Auto-advancing featured project card (SeizeUp, LumiCare, CribDoc, Hagah, Kairos). */
 export function FeaturedCarousel() {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);

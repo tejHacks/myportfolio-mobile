@@ -62,8 +62,8 @@ function Section({ eyebrow, title, children }: { eyebrow: string; title: string;
 }
 
 /**
- * Animated category tabs. "All" is curated for skimmers: LumiCare as the
- * flagship plus two featured projects, five selected projects, then everything
+ * Animated category tabs. "All" is curated for skimmers: SeizeUp and
+ * LumiCare full width plus two featured projects, five selected projects, then everything
  * else folded behind one "More projects" line.
  */
 export function ProjectsExplorer() {
