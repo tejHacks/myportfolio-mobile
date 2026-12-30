@@ -146,7 +146,7 @@ export const projects: Project[] = [
       "/projects/rustic/screen-3-seek.png",
       "/projects/rustic/screen-4-ownership.png",
     ],
-    links: { live: "https://rustic-olateju.web.app" },
+    links: { live: "https://rustic-olateju.web.app", github: "https://github.com/tejHacks/rustic" },
   },
   {
     slug: "favourite-books-world",
