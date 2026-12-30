@@ -114,6 +114,41 @@ export const projects: Project[] = [
     size: "large",
   },
   {
+    slug: "rustic",
+    name: "Rustic",
+    eyebrow: "Rust · WebAssembly · React",
+    tagline: "Learn Rust from hello world to advanced by running real Rust in the browser.",
+    overview:
+      "An interactive Rust course with 30 short lessons, from variables to async, unsafe and a capstone. Each lesson puts the explanation beside an editor, so you can change the code, run it and read what the compiler says. Two finished projects come with it: Conway's Game of Life in WebAssembly and a multi-threaded text search.",
+    problem:
+      "Rust's hard ideas, like ownership, borrowing and lifetimes, only click when you break the code and read the error. Most tutorials leave you to set that up yourself, and few explain Rust to someone who already thinks in React.",
+    solution:
+      "A Rust workspace with an Axum server that compiles and runs lessons on your own computer, and a React app on top. A server that runs anyone's code shouldn't be public, so the hosted site has none: lessons are static files, search runs in the browser, and code goes to the official Rust Playground's sandbox. In Life, React reads the cells straight from WebAssembly memory on every frame instead of copying the board.",
+    features: [
+      "30 lessons in order, from hello world to a capstone",
+      "Edit and run real Rust, with the compiler's own error messages",
+      "\"If you know React\" notes that link new ideas to familiar ones",
+      "Life: Conway's Game of Life in Rust and WebAssembly, with a board you can draw on",
+      "Seek: a multi-threaded text search, as a command and a library",
+      "Progress is remembered in your browser",
+      "Automated tests check that every lesson compiles without warnings and runs",
+    ],
+    tech: ["Rust", "WebAssembly", "Axum", "Tokio", "React", "TypeScript", "Vite", "Firebase Hosting"],
+    categories: ["education", "tools"],
+    status: "live",
+    icon: "/projects/rustic/icon.png",
+    color: "#B5421A",
+    colorTo: "#131A18",
+    platform: "desktop",
+    screenshots: [
+      "/projects/rustic/screen-1-lesson.png",
+      "/projects/rustic/screen-2-life.png",
+      "/projects/rustic/screen-3-seek.png",
+      "/projects/rustic/screen-4-ownership.png",
+    ],
+    links: { live: "https://rustic-olateju.web.app" },
+  },
+  {
     slug: "favourite-books-world",
     name: "Favourite Books World",
     eyebrow: "Client work · React Native · Firebase",
@@ -1598,11 +1633,11 @@ export const featuredProjects = ["seizeup", "lumicare", "cribdoc", "hagah", "kai
 export const spotlightSlugs = ["seizeup", "lumicare", "cribdoc", "hagah"];
 
 /**
- * How the "All" view is grouped after the featured four. Eleven projects are
+ * How the "All" view is grouped after the featured four. Twelve projects are
  * shown in total; everything else sits behind one "More projects" line.
  */
 export const sections: { eyebrow: string; title: string; slugs: string[]; compact?: boolean }[] = [
-  { eyebrow: "Selected work", title: "Shipped, used and worth a look", slugs: ["favourite-books-world", "kairos", "sixdots", "shelldeck", "flow", "aidnow", "9tofit"] },
+  { eyebrow: "Selected work", title: "Shipped, used and worth a look", slugs: ["favourite-books-world", "rustic", "kairos", "sixdots", "shelldeck", "flow", "aidnow", "9tofit"] },
 ];
 
 const rankOrder = [...spotlightSlugs, ...sections.flatMap((s) => s.slugs)];
