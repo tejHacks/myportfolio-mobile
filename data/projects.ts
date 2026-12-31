@@ -144,7 +144,7 @@ export const projects: Project[] = [
     screenshots: [
       "/projects/rustic/screen-1-lesson-page.png",
       "/projects/rustic/screen-2-exercise.png",
-      "/projects/rustic/screen-3-project.png",
+      "/projects/rustic/screen-3-lang-project.png",
       "/projects/rustic/screen-4-life-game.png",
     ],
     links: { live: "https://rustic-olateju.web.app", github: "https://github.com/tejHacks/rustic" },
