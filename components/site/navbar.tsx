@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House, LayoutGrid, Mail, PenLine, Search, UserRound } from "lucide-react";
 import { nav, site } from "@/data/site";
+import { BatteryIndicator } from "./battery-indicator";
 import { ThemeToggle } from "./theme-toggle";
 import { cn } from "@/lib/utils";
 
@@ -45,6 +46,7 @@ export function Navbar() {
                 );
               })}
             </ul>
+            <BatteryIndicator />
             <button type="button" onClick={openSearch} aria-label="Search the site" className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-line/60 hover:text-fg">
               <Search className="h-[18px] w-[18px]" />
             </button>
