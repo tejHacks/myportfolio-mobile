@@ -114,6 +114,41 @@ export const projects: Project[] = [
     size: "large",
   },
   {
+    slug: "momo",
+    name: "MoMo redesign",
+    eyebrow: "FinTech · React Native · Independent concept",
+    tagline: "A cleaner take on MTN's MoMo PSB app, where you can follow every payment until it arrives.",
+    overview:
+      "An independent redesign of the MoMo PSB app, built as a working Expo app rather than a set of mockups. You can create an account, send money, scan to pay, and get a receipt or statement. It is not an MTN product. The customers and balances are made up, and no real money moves.",
+    problem:
+      "When a transfer is delayed, people need to know where their money is. Receipts are easy to fake, and a statement for a visa or a loan should be easy to get and easy to check.",
+    solution:
+      "Every payment shows its steps, from leaving your account to arriving or coming back. Receipts and statements carry a code that can be checked in the app, and a statement is made by tapping the months you need. Home keeps to the balance, payments on their way and the services people use most.",
+    features: [
+      "Onboarding, sign-up and log-in, with Face ID or a PIN on phones",
+      "Payments you can follow step by step, including ones that come back",
+      "Scan a QR code to pay, or show your own to be paid",
+      "Statements for any run of months, as a PDF or spreadsheet",
+      "Receipts with a code anyone can check",
+      "Airtime, data, electricity, TV, savings, a virtual card and transfers to Africa",
+    ],
+    tech: ["React Native", "Expo SDK 58", "Expo Router", "TypeScript", "Reanimated", "Expo Camera", "Firebase Hosting"],
+    categories: ["mobile"],
+    status: "in-development",
+    icon: "/projects/momo/icon.png",
+    color: "#004F71",
+    colorTo: "#FFCB05",
+    screenshots: [
+      "/projects/momo/screen-01-welcome.png",
+      "/projects/momo/screen-02-home.png",
+      "/projects/momo/screen-03-receipt.png",
+      "/projects/momo/screen-04-scan.png",
+      "/projects/momo/screen-05-statement.png",
+      "/projects/momo/screen-06-services.png",
+    ],
+    links: {},
+  },
+  {
     slug: "rustic",
     name: "Rustic",
     eyebrow: "Rust · WebAssembly · React",
@@ -1634,11 +1669,11 @@ export const featuredProjects = ["seizeup", "lumicare", "cribdoc", "hagah", "kai
 export const spotlightSlugs = ["seizeup", "lumicare", "cribdoc", "hagah"];
 
 /**
- * How the "All" view is grouped after the featured four. Twelve projects are
+ * How the "All" view is grouped after the featured four. Thirteen projects are
  * shown in total; everything else sits behind one "More projects" line.
  */
 export const sections: { eyebrow: string; title: string; slugs: string[]; compact?: boolean }[] = [
-  { eyebrow: "Selected work", title: "Shipped, used and worth a look", slugs: ["favourite-books-world", "rustic", "kairos", "sixdots", "shelldeck", "flow", "aidnow", "9tofit"] },
+  { eyebrow: "Selected work", title: "Shipped, used and worth a look", slugs: ["momo", "favourite-books-world", "rustic", "kairos", "sixdots", "shelldeck", "flow", "aidnow", "9tofit"] },
 ];
 
 const rankOrder = [...spotlightSlugs, ...sections.flatMap((s) => s.slugs)];
