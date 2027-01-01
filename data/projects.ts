@@ -556,6 +556,62 @@ export const projects: Project[] = [
     links: { live: "https://favourite-books-world.web.app" },
   },
   {
+    slug: "laravel-api-lab",
+    name: "Laravel API Lab",
+    eyebrow: "Laravel · APIs · Education",
+    tagline: "Learn to build APIs with Laravel 13, then try them on a real one without leaving the page.",
+    overview:
+      "A website that teaches API building from the first route to versioning, caching and testing. It has 18 lessons with quizzes, a working Books API built the way the lessons teach, and a playground for sending live requests to it.",
+    problem:
+      "Most API tutorials stop at code you read. You finish without having seen a 403 from a policy, a 422 from validation or a rate limit, which is what you meet on the first day of real work.",
+    solution:
+      "I wrote the lessons in Markdown and built a small engine that turns them into pages with quizzes, search and progress. Next to them runs a real API with token sign-in, read-only tokens, owner-only edits, rate limits, caching and two versions side by side. The playground has 19 ready-made requests, and you can change any of them.",
+    features: [
+      "18 lessons and 41 quiz questions, with each answer explained",
+      "A Books API with Sanctum tokens, abilities and owner-only writes",
+      "Search, filters, safe sorting and pagination",
+      "Two API versions running side by side",
+      "A request playground that shows status, headers and JSON",
+      "Progress tracking without signing up",
+      "Light and dark mode",
+      "23 feature tests",
+    ],
+    tech: ["Laravel 13", "PHP 8.3", "Sanctum", "SQLite", "REST APIs", "Blade"],
+    categories: ["education", "tools"],
+    status: "beta",
+    color: "#0E7490",
+    platform: "desktop",
+    screenshots: ["course", "lesson", "quiz", "playground", "create", "validation", "dark"].map((s) => `/projects/laravel-api-lab/${s}.webp`),
+    links: { github: "https://github.com/tejHacks/laravel-api-lab" },
+  },
+  {
+    slug: "speaker-diarization",
+    name: "Speaker Diarization",
+    eyebrow: "Machine learning · Audio · Final-year project",
+    tagline: "A model that learns to tell who is speaking in a recording.",
+    overview:
+      "My final-year project in Computer Science. Speaker diarization means working out who spoke when. You upload a recording and mark who is speaking, then the app trains a model on those voices, charts the conversation and cuts it into separate audio files for each speaker.",
+    problem:
+      "A recording of a meeting or an interview is one long track. Turning it into notes means knowing who said what, and doing that by hand means listening to all of it, often more than once.",
+    solution:
+      "The audio is turned into MFCCs, a compact description of how each moment sounds. A convolutional layer picks out short patterns and an LSTM follows them over time to learn which speaker each moment belongs to. K-means runs on the same audio as a simpler method to compare with. A Streamlit app shows the waveform, the speech and the speaker timeline.",
+    features: [
+      "Finds speech and skips silence",
+      "CNN-LSTM speaker model, trained on the recording you upload",
+      "K-means baseline to compare against",
+      "Waveform, speech and speaker timeline charts",
+      "Download each speaker’s segments as WAV files",
+    ],
+    tech: ["Python", "TensorFlow", "Keras", "librosa", "scikit-learn", "Streamlit"],
+    categories: ["ai"],
+    status: "beta",
+    color: "#7C3AED",
+    platform: "desktop",
+    screenshots: ["charts", "upload", "segments"].map((s) => `/projects/speaker-diarization/${s}.webp`),
+    origins: "This is a student research project. It learns from labels you give it, and it has only been tried on short recordings.",
+    links: { github: "https://github.com/tejHacks/speaker-diarize-latest" },
+  },
+  {
     slug: "folio",
     name: "Folio",
     eyebrow: "iOS · SwiftUI · PDFKit",
@@ -1198,7 +1254,7 @@ const pick = (...slugs: string[]) => slugs.map((s) => getProject(s)).filter((p):
 export const bestApps = pick("lumicare", "hagah", "kairos", "momo", "seizeup", "bao", "quanta", "9tofit", "bizdesk", "sixdots");
 
 /** Mac and web work, shown as windows instead of phones. */
-export const desktopWork = pick("cleanup", "rustic", "favourite-books-world");
+export const desktopWork = pick("cleanup", "rustic", "favourite-books-world", "laravel-api-lab", "speaker-diarization");
 
 /** Everything else, as a plain list. */
 export const otherWork = projects.filter((p) => !bestApps.includes(p) && !desktopWork.includes(p));

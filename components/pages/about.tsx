@@ -6,7 +6,6 @@ import { ArrowRight, Brain, Layers3, Rocket, Smartphone, Users } from "lucide-re
 import { useRef } from "react";
 import { PageHeader } from "@/components/shared/page-header";
 import { Reveal } from "@/components/motion/reveal";
-import { Counter } from "@/components/motion/counter";
 import { Magnetic } from "@/components/motion/magnetic";
 import { ButtonLink, Eyebrow } from "@/components/shared/ui";
 import { site } from "@/data/site";
@@ -22,7 +21,7 @@ const stats = [
 const capabilities = [
   { icon: Smartphone, number: "01", title: "Mobile products", description: "I build mobile experiences with React Native, Expo and TypeScript—from the first screen to the uncomfortable details that appear when real users start using the product." },
   { icon: Layers3, number: "02", title: "Systems behind them", description: "A mobile app is rarely the whole product. I build the Laravel and Node APIs behind my apps, with the rules enforced on the server, tokens in secure storage, and sync that survives a bad network." },
-  { icon: Brain, number: "03", title: "Intelligent products", description: "I run machine learning on the phone: YOLOv8 eye segmentation through ONNX Runtime for LumiCare, and medical-image classification with TensorFlow for my final-year research. I enjoy the difficult space where software meets messy real-world problems." },
+  { icon: Brain, number: "03", title: "Intelligent products", description: "I run machine learning on the phone: YOLOv8 eye segmentation through ONNX Runtime for LumiCare, and a CNN-LSTM in TensorFlow that works out who is speaking in a recording, for my final-year project. I enjoy the difficult space where software meets messy real-world problems." },
   { icon: Rocket, number: "04", title: "From idea to something real", description: "I don't want to be handed a Figma file and disappear into a ticket queue. I want to understand the problem, challenge assumptions, build, test, ship and improve." },
 ];
 
@@ -47,6 +46,7 @@ export function AboutPage() {
               </p>
               <p className="mt-4 text-base text-subtle">
                 Since then: Hagah, a Scripture app with 120+ downloads across Africa, Europe and Asia; Kairos, a prayer companion with 100+ users;
+                AidNow, first aid that works with no signal;
                 and offline-first apps for health, savings and markets, along with the APIs behind them. I care about the product, not just the pull
                 request: who uses it, what problem it solves, and whether someone can maintain it six months from now.
               </p>
@@ -81,7 +81,7 @@ export function AboutPage() {
       <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {stats.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.06} className="card rounded-3xl p-6 md:p-8">
-            <p className="text-3xl font-bold tracking-tight md:text-5xl"><Counter to={s.value} suffix={s.suffix} /></p>
+            <p className="text-3xl font-bold tracking-tight md:text-5xl">{s.value}{s.suffix}</p>
             <p className="mt-2 text-xs text-subtle">{s.label}</p>
           </Reveal>
         ))}

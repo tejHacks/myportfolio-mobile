@@ -32,7 +32,7 @@ export const pillars: Pillar[] = [
     skills: [
       { name: "On-device ML", match: "onnx" },
       { name: "LLM integration", hint: "OpenAI API, in my own app experiments" },
-      { name: "Speaker diarization", hint: "I wrote a guide to it on Medium" },
+      { name: "Speaker diarization", match: "streamlit" },
     ],
   },
   {
