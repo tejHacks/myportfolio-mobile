@@ -21,7 +21,7 @@ Read that description again with a stranger in mind: *a server that runs whateve
 
 This is how I put it online anyway, and what I learned on the way.
 
-![A lesson in Rustic, with the explanation on the left and the code on the right](https://tejusportfolio.vercel.app/projects/rustic/screen-1-lesson-page.png)
+![A lesson in Rustic, with the explanation on the left and the code on the right](/projects/rustic/screen-1-lesson-page.webp)
 
 ## 1. Making It Safe on Your Own Computer
 
@@ -115,7 +115,7 @@ It's like the difference between posting someone a photo of your whiteboard ever
 
 There's a catch, and it's why this code is marked `unsafe`: Rust can't check what JavaScript does with that address. So the unsafe part is one thin file, and the rules of the game are ordinary, safe, tested Rust.
 
-![Conway's Game of Life running in Rustic](https://tejusportfolio.vercel.app/projects/rustic/screen-4-life-game.png)
+![Conway's Game of Life running in Rustic](/projects/rustic/screen-4-life-game.webp)
 
 ## 6. Then I Used It, and Learned Nothing
 
@@ -135,7 +135,7 @@ but gave    2
 
 Now you know that you're wrong, and by how much. You can try again straight away.
 
-![An exercise in Rustic with every check passed](https://tejusportfolio.vercel.app/projects/rustic/screen-2-exercise.png)
+![An exercise in Rustic with every check passed](/projects/rustic/screen-2-exercise.webp)
 
 ## 7. Testing the Lessons Like Code
 
