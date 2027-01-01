@@ -69,10 +69,10 @@ export function CommandPalette() {
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[95]" role="dialog" aria-modal="true" aria-label="Command palette">
+        <div className="fixed inset-0 z-[95]" role="dialog" aria-modal="true" aria-label="Search">
           <motion.div className="absolute inset-0 bg-bg/70 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
           <motion.div
-            className="card relative mx-auto mt-[15vh] w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-2xl"
+            className="card relative mx-auto shadow-2xl mt-[15vh] w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-2xl"
             initial={{ opacity: 0, y: -12, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -89,14 +89,14 @@ export function CommandPalette() {
                   if (e.key === "ArrowUp") { e.preventDefault(); setIndex((i) => Math.max(i - 1, 0)); }
                   if (e.key === "Enter") go(results[index]);
                 }}
-                placeholder="Search or jump to..."
+                placeholder="Search pages and projects"
                 aria-label="Search pages and projects"
-                className="flex-1 bg-transparent text-sm outline-none placeholder:text-subtle"
+                className="flex-1 bg-transparent text-base outline-none placeholder:text-subtle"
               />
-              <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-subtle">ESC</kbd>
+              <kbd className="rounded border border-line px-1.5 py-0.5 text-xs text-subtle">Esc</kbd>
             </div>
             <ul className="max-h-80 overflow-y-auto p-2" role="listbox">
-              {results.length === 0 && <li className="px-3 py-8 text-center text-sm text-subtle">No results found</li>}
+              {results.length === 0 && <li className="px-3 py-8 text-center text-sm text-subtle">Nothing found. Try an app’s name.</li>}
               {results.map((item, i) => (
                 <li key={item.id} role="option" aria-selected={i === index}>
                   <button
@@ -107,7 +107,7 @@ export function CommandPalette() {
                   >
                     {item.hint === "Project" ? <FolderKanban className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
                     <span className="flex-1">{item.label}</span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-subtle">{item.hint}</span>
+                    <span className="text-xs text-subtle">{item.hint}</span>
                   </button>
                 </li>
               ))}

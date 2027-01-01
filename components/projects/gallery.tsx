@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import type { Project } from "@/data/projects";
-import { ProjectMockup } from "./project-mockup";
 
 /** Horizontal screenshot strip; click any shot to open the lightbox. */
 export function Gallery({ project }: { project: Project }) {
@@ -31,30 +30,21 @@ export function Gallery({ project }: { project: Project }) {
     };
   }, [open, close, step]);
 
-  if (shots.length === 0) {
-    return (
-      <div className="card flex flex-col items-center gap-6 rounded-3xl p-10 md:flex-row md:justify-center" style={{ background: `radial-gradient(80% 80% at 50% 0%, ${project.color}22, transparent)` }}>
-        <ProjectMockup project={project} className="mx-0 w-40" />
-        <p className="max-w-xs text-center text-sm text-muted md:text-left">
-          Screenshots for this project aren&apos;t published yet.
-        </p>
-      </div>
-    );
-  }
+  if (shots.length === 0) return null;
 
   return (
     <>
-      <div className="hide-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4">
+      <div className="hide-scrollbar relative -mx-5 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:scroll-px-8 sm:px-8">
         {shots.map((src, i) => (
           <button
             key={src}
             onClick={() => setOpen(i)}
             className={desktop
-              ? "group relative aspect-[6/5] w-72 shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-card md:w-[26rem]"
-              : "group relative aspect-[9/19] w-44 shrink-0 snap-start overflow-hidden rounded-2xl border border-line bg-card md:w-52"}
+              ? "group relative aspect-[6/5] w-72 shrink-0 snap-start overflow-hidden rounded-2xl bg-card md:w-[30rem]"
+              : "group relative aspect-[9/19] w-44 shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-card md:w-60"}
             aria-label={`Open screenshot ${i + 1} of ${shots.length}`}
           >
-            <Image src={src} alt={`${project.name} screenshot ${i + 1}`} fill sizes={desktop ? "420px" : "210px"} className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" />
+            <Image src={src} alt={`${project.name} screenshot ${i + 1}`} fill sizes={desktop ? "420px" : "210px"} className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" />
           </button>
         ))}
       </div>
@@ -97,7 +87,7 @@ export function Gallery({ project }: { project: Project }) {
                 </button>
               </>
             )}
-            <p className="absolute bottom-5 font-mono text-xs text-white/60">{open + 1} / {shots.length}</p>
+            <p className="absolute bottom-5 text-sm text-white/70">{open + 1} / {shots.length}</p>
           </motion.div>
         )}
       </AnimatePresence>

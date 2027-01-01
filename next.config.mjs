@@ -1,11 +1,10 @@
+// Projects that are no longer on the site.
+const retired = ["stacklab", "flow", "pawfit", "dogwalk", "watch-face", "cribnest", "selah", "terminalmaster", "scribe", "smoothspeex", "faithquotes", "beatpd", "mocho"];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  images: {
-    unoptimized: true,
-  },
-}
+  images: { unoptimized: true },
+  redirects: async () => [{ source: `/projects/:slug(${retired.join("|")})`, destination: "/projects", permanent: false }],
+};
 
-export default nextConfig
+export default nextConfig;

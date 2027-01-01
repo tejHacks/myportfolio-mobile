@@ -1,23 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/site/providers";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { PageTransition } from "@/components/site/page-transition";
-import { ScriptureIntro } from "@/components/site/scripture-intro";
 import { CommandPalette } from "@/components/site/command-palette";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-jakarta", display: "swap" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+// The Vietnamese subset carries the dotted letters Yoruba uses (ẹ, ọ).
+const hanken = Hanken_Grotesk({ subsets: ["latin", "latin-ext", "vietnamese"], variable: "--font-hanken", display: "swap" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin", "latin-ext", "vietnamese"], variable: "--font-bricolage", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} | ${site.role}`, template: `%s · ${site.name}` },
   description: site.description,
-  keywords: ["Mobile Developer", "React Native", "Expo", "ML Engineer", "On-device AI", "ONNX", "Technical Writer", "Full Stack Developer"],
+  keywords: ["Mobile engineer", "React Native", "Expo", "TypeScript", "On-device machine learning", "Nigeria"],
   authors: [{ name: site.name }],
   openGraph: {
     type: "website",
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAF9" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F5F7" },
+    { media: "(prefers-color-scheme: dark)", color: "#111014" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -44,11 +44,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${jetbrains.variable}`} suppressHydrationWarning>
-      <body className="min-h-dvh overflow-x-hidden">
+    <html lang="en" className={`${hanken.variable} ${bricolage.variable}`} suppressHydrationWarning>
+      <body className="min-h-dvh overflow-x-clip pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
         <Providers>
-          <div className="grain" aria-hidden />
-          <ScriptureIntro />
           <CommandPalette />
           <Navbar />
           <main id="main" className="relative">

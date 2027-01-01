@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProject, projects } from "@/data/projects";
+import { bestApps, desktopWork, getProject, projects } from "@/data/projects";
 import { ProjectDetail } from "@/components/projects/project-detail";
 
 export const dynamicParams = false;
@@ -24,15 +24,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const project = getProject(slug);
   if (!project) notFound();
 
-  // Related: share a category, excluding self and unrelated products
-  const related = projects
+  // Share a category, strongest work first, leaving out unrelated products.
+  const related = [...bestApps, ...desktopWork, ...projects.filter((p) => !bestApps.includes(p) && !desktopWork.includes(p))]
     .filter(
       (p) =>
         p.slug !== project.slug &&
         !keepApart.some((pair) => pair.includes(project.slug) && pair.includes(p.slug)) &&
         p.categories.some((c) => project.categories.includes(c)),
     )
-    .slice(0, 3);
+    .slice(0, 4);
 
   return <ProjectDetail project={project} related={related} />;
 }

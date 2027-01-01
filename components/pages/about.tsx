@@ -32,7 +32,7 @@ export function AboutPage() {
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 md:pt-20">
+    <div className="mx-auto max-w-6xl px-5 pt-12 sm:px-8 md:pt-20">
       <div className="grid items-end gap-12 lg:grid-cols-[1.2fr_0.8fr]">
         <PageHeader
           page="about"
@@ -41,7 +41,7 @@ export function AboutPage() {
           intro={
             <>
               <p>
-                I&apos;m Olateju, a React Native engineer in Ibadan. As <span className="text-fg">co-founder and CTO of LumiCare</span> (2025–26),
+                I&apos;m Olateju, a React Native engineer in Ibadan. As <span className="text-fg">lead engineer on LumiCare and MamaCare</span> (2025–26),
                 I built an offline newborn jaundice care app that took <span className="text-fg">1st place at the MTN PachiPanda Challenge 3.0</span> and
                 represented Nigeria at the Africa finale.
               </p>
@@ -56,12 +56,12 @@ export function AboutPage() {
         <motion.div
           initial={{ opacity: 0, scale: 0.94, rotate: 2 }}
           animate={{ opacity: 1, scale: 1, rotate: 0, transition: { duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] } }}
-          className="relative mx-auto mb-14 aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] border border-line md:mb-20"
+          className="relative mx-auto mb-14 aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] md:mb-20"
         >
           <Image src="/profile-photo.jpeg" alt={site.name} fill sizes="380px" className="object-cover object-[50%_55%]" priority />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 to-transparent" />
           <p className="absolute bottom-5 left-5 flex items-center gap-2 text-xs text-white/85">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald" /> Building from {site.location}
+            <span className="h-2 w-2 animate-pulse rounded-full bg-accent" /> Building from {site.location}
           </p>
         </motion.div>
       </div>
@@ -82,7 +82,7 @@ export function AboutPage() {
         {stats.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.06} className="card rounded-3xl p-6 md:p-8">
             <p className="text-3xl font-bold tracking-tight md:text-5xl"><Counter to={s.value} suffix={s.suffix} /></p>
-            <p className="mt-2 font-mono text-xs text-subtle">{s.label}</p>
+            <p className="mt-2 text-xs text-subtle">{s.label}</p>
           </Reveal>
         ))}
       </section>
@@ -95,17 +95,17 @@ export function AboutPage() {
         </Reveal>
         <div ref={timeline} className="relative pl-10 md:pl-16">
           <div className="absolute bottom-0 left-[11px] top-0 w-px bg-line md:left-[19px]" aria-hidden />
-          <motion.div style={{ scaleY }} className="bg-gradient-accent absolute bottom-0 left-[11px] top-0 w-px origin-top md:left-[19px]" aria-hidden />
+          <motion.div style={{ scaleY }} className="bg-accent absolute bottom-0 left-[11px] top-0 w-px origin-top md:left-[19px]" aria-hidden />
           <div className="space-y-6">
             {capabilities.map((c, i) => {
               const Icon = c.icon;
               return (
                 <Reveal key={c.number} delay={i * 0.05} className="relative">
                   <span className="absolute -left-10 top-6 grid h-6 w-6 place-items-center rounded-full border border-line bg-bg md:-left-16 md:h-10 md:w-10">
-                    <Icon className="h-3 w-3 text-blue md:h-4 md:w-4" />
+                    <Icon className="h-3 w-3 text-fg md:h-4 md:w-4" />
                   </span>
                   <div className="card grid gap-4 rounded-3xl p-6 md:grid-cols-[60px_1fr_1.3fr] md:gap-8 md:p-8">
-                    <span className="font-mono text-xs text-subtle">{c.number}</span>
+                    <span className="text-xs text-subtle">{c.number}</span>
                     <h3 className="text-2xl font-semibold tracking-tight">{c.title}</h3>
                     <p className="leading-relaxed text-muted">{c.description}</p>
                   </div>
@@ -121,9 +121,9 @@ export function AboutPage() {
         <div>
           <Eyebrow className="mb-5">How I work</Eyebrow>
           <h2 className="text-4xl font-bold tracking-tight md:text-5xl">Give me a hard problem.</h2>
-          <figure className="mt-8 max-w-md border-l-2 border-emerald/50 pl-4">
+          <figure className="mt-8 max-w-md border-l-2 border-line-strong pl-4">
             <blockquote className="italic text-muted">“{workReminder.text}”</blockquote>
-            <figcaption className="mt-1 font-mono text-xs text-emerald-text">— {workReminder.reference}</figcaption>
+            <figcaption className="mt-1 text-xs text-subtle">— {workReminder.reference}</figcaption>
           </figure>
         </div>
         <div className="space-y-6 leading-relaxed text-muted">
@@ -139,7 +139,7 @@ export function AboutPage() {
         <h2 className="mx-auto max-w-3xl text-4xl font-bold leading-tight tracking-[-0.04em] md:text-6xl">
           Maybe you&apos;re building something.
           <br />
-          <span className="text-gradient">Maybe we should build it together.</span>
+          <span className="text-subtle">Maybe we should build it together.</span>
         </h2>
         <p className="mx-auto mt-7 max-w-xl leading-relaxed text-muted">
           Whether you&apos;re a founder with an idea, a team with a difficult mobile problem, or another developer who wants to build something ambitious—I like good problems and good people.

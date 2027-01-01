@@ -4,26 +4,16 @@
 export const site = {
   name: "Olateju Olamide Emmanuel",
   shortName: "Olateju",
-  role: "Mobile Developer & ML Engineer",
+  role: "Mobile Engineer",
   url: "https://tejusportfolio.vercel.app",
   description:
-    "Building beautiful, performant mobile experiences with React Native. 3+ years creating web and mobile applications. Passionate about machine learning, Linux, open-source, and technical writing.",
-  statement: "I build things that move from idea to reality.",
-  subStatement:
-    "Mobile products, intelligent systems, and software built with curiosity, discipline, and an unreasonable willingness to figure things out.",
+    "Mobile engineer in Ibadan, Nigeria. I build React Native and Expo apps that work offline, some with machine learning on the phone.",
+  statement: "I build mobile apps.",
   location: "Ibadan, Nigeria",
   email: "olateju202@gmail.com",
   phone: "+234 808 697 6247",
   phoneHref: "tel:+2348086976247",
   resume: "/resume.pdf",
-  /** What the home "terminal" card types out. */
-  currentFocus: [
-    "shipping CribDoc — on-device ONNX jaundice screening",
-    "polishing Ankara Blocks for launch",
-    "teaching Flow to turn chaos into three tasks",
-    "recording sermons with Scribe",
-    "building AidNow — first aid for any emergency",
-  ],
 };
 
 export const nav = [
