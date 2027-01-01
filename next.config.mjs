@@ -1,5 +1,5 @@
 // Projects that are no longer on the site.
-const retired = ["stacklab", "flow", "pawfit", "dogwalk", "watch-face", "cribnest", "selah", "terminalmaster", "scribe", "smoothspeex", "faithquotes", "beatpd", "mocho"];
+const retired = ["stacklab", "flow", "pawfit", "dogwalk", "watch-face", "cribnest", "selah", "terminalmaster", "scribe", "smoothspeex", "faithquotes", "beatpd", "mocho", "speaker-diarization"];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

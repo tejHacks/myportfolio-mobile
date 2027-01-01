@@ -53,22 +53,24 @@ export function AppRow({ project: p }: { project: Project }) {
 
 const heading = "text-3xl font-bold tracking-[-0.03em] md:text-4xl";
 
+/** The first tile is wide; the last is too when it would otherwise sit alone in its row. */
+const isWide = (i: number, count: number) => i === 0 || (i === count - 1 && count % 2 === 0);
+
 export function ProjectList() {
-  const [cleanup, ...web] = desktopWork;
   return (
     <>
       <section aria-label="Mobile apps" className="grid gap-x-7 gap-y-14 sm:grid-cols-2">
-        {bestApps.map((p, i) => <AppTile key={p.slug} project={p} wide={i === 0 || i === bestApps.length - 1} />)}
+        {bestApps.map((p, i) => <AppTile key={p.slug} project={p} wide={isWide(i, bestApps.length)} />)}
       </section>
 
       <section className="mt-28">
         <h2 className={heading}>For the Mac and the web</h2>
         <div className="mt-8 grid gap-x-7 gap-y-14 sm:grid-cols-2">
-          {[cleanup, ...web].map((p, i) => (
-            <Link key={p.slug} href={`/projects/${p.slug}`} className={cn("group block", i === 0 && "sm:col-span-2")}>
-              <div className={cn("flex h-[19rem] justify-center overflow-hidden rounded-[2rem] px-8 pt-10 md:h-[24rem]", i === 0 && "md:h-[34rem]")} style={tint(p)}>
+          {desktopWork.map((p, i) => (
+            <Link key={p.slug} href={`/projects/${p.slug}`} className={cn("group block", isWide(i, desktopWork.length) && "sm:col-span-2")}>
+              <div className={cn("flex h-[19rem] justify-center overflow-hidden rounded-[2rem] px-8 pt-10 md:h-[24rem]", isWide(i, desktopWork.length) && "md:h-[34rem]")} style={tint(p)}>
                 {p.platform === "desktop" ? (
-                  <WindowFrame className={cn("max-w-[30rem] self-start", i === 0 && "max-w-[44rem]")}>
+                  <WindowFrame className={cn("max-w-[30rem] self-start", isWide(i, desktopWork.length) && "max-w-[44rem]")}>
                     <Image src={p.screenshots[0]} alt={`${p.name} in a window`} fill sizes="700px" className="object-cover object-top" />
                   </WindowFrame>
                 ) : (

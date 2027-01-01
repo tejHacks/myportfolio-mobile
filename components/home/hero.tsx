@@ -42,7 +42,7 @@ export function Hero() {
                 <span className="block">I’m Olateju.</span> <span className="block">I build</span> <span className="block">mobile apps.</span>
               </h1>
               <p className="mt-7 max-w-lg text-xl leading-relaxed text-muted">
-                React Native engineer in Ibadan, Nigeria. This phone has my ten best apps on it. Tap one.
+                React Native engineer in Ibadan, Nigeria. This phone has my eleven best apps on it. Tap one.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link href="/projects" className={buttonVariants.primary}>See all projects</Link>
